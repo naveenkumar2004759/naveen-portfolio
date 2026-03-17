@@ -5,23 +5,19 @@ const contactInfo = [
   {
     icon: <MapPin className="w-5 h-5" />,
     title: "Visit Us",
-    detail: "123 Baker Street, Sweet Town",
+    detail: "New Bus Stand, Tirupur, Tamil Nadu",
   },
   {
     icon: <Phone className="w-5 h-5" />,
     title: "Call Us",
-    detail: "(555) 123-4567",
+    detail: "+91 9597452268",
   },
   {
     icon: <Mail className="w-5 h-5" />,
     title: "Email Us",
-    detail: "hello@sweetdelights.com",
+    detail: "naveenkumar24712@gmail.com",
   },
-  {
-    icon: <Clock className="w-5 h-5" />,
-    title: "Hours",
-    detail: "Mon-Sat: 7AM-8PM | Sun: 8AM-6PM",
-  },
+ 
 ];
 
 export default function Contact() {
@@ -68,23 +64,23 @@ export default function Contact() {
   <>
   
     <section id="contact"/>
-    <section className="py-20 bg-[#F9F5F0]">
-      <h2 className="text-center text-5xl font-bold text-[#3D2B1F] mb-12" 
+    <section className="py-20 ">
+      <h2 className="text-center text-5xl font-bold text-[#00ff1a] mb-12" 
         style={{ fontFamily: "'Playfair Display', serif" }}
         data-aos="zoom-in"
         data-aos-delay="200"
-      >Contact Us</h2>
+      >Let's Start a Conversation</h2>
       <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12">
 
         {/* Form */}
-        <div className="bg-white text-gray-700 rounded-2xl p-8 shadow-sm"  
+        <div className="bg-white text-[#00fff2] rounded-2xl p-8 shadow-sm"  
          data-aos="fade-up"
             data-aos-delay="600">
           <h3 className="text-2xl font-semibold mb-6"
             data-aos="zoom-in"
             data-aos-delay="400"
           >
-            Send Us a Message
+            Send Me a Message
             </h3>
 
           <form onSubmit={handleSubmit} className="space-y-4" 
@@ -137,7 +133,7 @@ export default function Contact() {
 
             <button
               disabled={loading}
-              className="w-full bg-[#D4845A] text-white py-3 rounded-full flex items-center justify-center gap-2"
+              className="w-full bg-[#00fff2] text-white py-3 rounded-full flex items-center justify-center gap-2"
             >
               <Send className="w-4 h-4" />
               {loading ? "Sending..." : "Send Message"}
@@ -156,6 +152,11 @@ export default function Contact() {
           data-aos="fade-up"
           data-aos-delay="600"
         >
+            <h2 className="text-center text-3xl font-bold text-[#00fff2] mb-8 mt-8" 
+        style={{ fontFamily: "'Playfair Display', serif" }}
+        data-aos="zoom-in"
+        data-aos-delay="200"
+      >Contact Information</h2>
           {contactInfo.map((info) => (
             <div
               key={info.title}
