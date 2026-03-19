@@ -65,7 +65,7 @@ export default function Contact() {
   
     <section id="contact"/>
     <section className="py-20 ">
-      <h2 className="text-center text-5xl font-bold text-[#00ff1a] mb-12" 
+      <h2 className="text-center text-5xl font-bold text-[#07102e] mb-12" 
         style={{ fontFamily: "'Playfair Display', serif" }}
         data-aos="zoom-in"
         data-aos-delay="200"
