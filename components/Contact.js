@@ -64,8 +64,8 @@ export default function Contact() {
   <>
   
     <section id="contact"/>
-    <section className="py-20 ">
-      <h2 className="text-center text-5xl font-bold text-[#07102e] mb-12" 
+    <section className="py-20"> 
+      <h2 className="text-center text-5xl font-bold text-[#0710e] mb-12" 
         style={{ fontFamily: "'Playfair Display', serif" }}
         data-aos="zoom-in"
         data-aos-delay="200"
@@ -73,10 +73,11 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12">
 
         {/* Form */}
-        <div className="bg-white text-[#00fff2] rounded-2xl p-8 shadow-sm"  
+        <div className=" text-white rounded-2xl p-8 shadow-sm"  
          data-aos="fade-up"
             data-aos-delay="600">
-          <h3 className="text-2xl font-semibold mb-6"
+          <h3 className="text-2xl text-[#00fff2] font-semibold mb-6"
+           style={{ fontFamily: "'Playfair Display', serif" }}
             data-aos="zoom-in"
             data-aos-delay="400"
           >
@@ -133,7 +134,7 @@ export default function Contact() {
 
             <button
               disabled={loading}
-              className="w-full bg-[#00fff2] text-white py-3 rounded-full flex items-center justify-center gap-2"
+              className="w-full bg-[#00fff2] text-black  py-3 rounded-full flex items-center justify-center gap-2"
             >
               <Send className="w-4 h-4" />
               {loading ? "Sending..." : "Send Message"}
@@ -160,16 +161,16 @@ export default function Contact() {
           {contactInfo.map((info) => (
             <div
               key={info.title}
-              className="flex gap-4 bg-white p-6 rounded-2xl shadow-sm"
+              className="flex gap-4  p-6 rounded-2xl shadow-sm"
             >
-              <div className="w-12 h-12 flex items-center justify-center bg-[#D4845A]/10 text-[#D4845A] rounded-lg">
+              <div className="w-12 h-12 flex items-center justify-center bg-[#D4845A]/10 text-[#00fff2] rounded-lg">
                 {info.icon}
               </div>
               <div>
-                <h4 className="font-semibold text-[#3D2B1F]">
+                <h4 className="font-semibold  text-[fjils9]">
                   {info.title}
                 </h4>
-                <p className="text-sm text-[#7A6455]">
+                <p className="text-sm text-">
                   {info.detail}
                 </p>
               </div>
