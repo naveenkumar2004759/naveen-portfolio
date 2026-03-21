@@ -5,7 +5,7 @@ export default function PortfolioHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const navLinks = ["Home", "About", "Projects", "Skills", "Contact"];
+  const navLinks = ["Home", "About", "Projects", "Skills"];
 
   // Detect scroll
   useEffect(() => {
@@ -21,15 +21,15 @@ export default function PortfolioHeader() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-black text-white shadow-md"
-          : "bg-white text-black"
+          ? "bg-white text-black shadow-md"
+          : " bg-[#07102e]  text-white"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         
         {/* Logo */}
         <h1 className="text-2xl font-bold">
-          Naveen's Portfolio
+          Naveen
         </h1>
 
         {/* Desktop Menu */}
@@ -50,11 +50,11 @@ export default function PortfolioHeader() {
           href="#contact"
           className={`hidden md:inline-block px-5 py-2 rounded-full transition ${
             isScrolled
-              ? "bg-white text-black hover:bg-gray-200"
-              : "bg-black text-white hover:bg-gray-800"
+              ? "bg-white text-black hover:bg-black hover:text-white"
+              : "bg-black text-white hover:bg-[#00fff2] hover:text-black"
           }`}
         >
-          Hire Me
+          Contact Me
         </a>
 
         {/* Mobile Button */}
