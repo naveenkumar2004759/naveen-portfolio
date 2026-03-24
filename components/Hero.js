@@ -23,7 +23,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 px-6 pt-20 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center from-slate-50 via-blue-50 to-indigo-100 px-6 pt-20 overflow-hidden"
     >
       {/* Background Effects */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400 rounded-full blur-3xl opacity-20 animate-pulse"></div>
@@ -40,17 +40,17 @@ export default function HeroSection() {
               🎓 Fresh Graduate
             </Badge>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
+            <h1 className="text-4xl md:text-5xl font-bold text-white">
               Hi, I'm{" "}
-              <span className="text-blue-600">Naveen Kumar</span>
+              <span className="text-[#00fff2]">NaveenKumar</span>
             </h1>
 
-            <h2 className="text-xl text-gray-700 flex items-center gap-2">
+            <h2 className="text-xl text-white flex items-center gap-2">
               <Code className="h-6 w-6 text-blue-600" />
               Aspiring Full Stack Developer
             </h2>
 
-            <p className="text-gray-600 max-w-lg">
+            <p className="text-white max-w-lg">
               Passionate about building modern web applications using React,
               Java, and full-stack technologies. I love creating clean and
               user-friendly interfaces.
@@ -101,8 +101,8 @@ export default function HeroSection() {
 
         {/* RIGHT CONTENT */}
         <div className="flex justify-center">
-          <div className="w-72 h-72 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl">
-            <div className="w-64 h-64 bg-white rounded-full flex items-center justify-center text-4xl font-bold text-blue-600">
+          <div className="w-79 h-79 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl">
+            <div className="w-69 h-69 bg-white rounded-full flex items-center justify-center text-4xl font-bold text-blue-600">
               NK
             </div>
           </div>
