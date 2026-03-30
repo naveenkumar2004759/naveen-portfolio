@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 
     /* ───── Save to MongoDB ───── */
     const client = await clientPromise;
-    const db = client.db("naveen's portfolio"); // your database name
+    const db = client.db("naveen's-portfolio"); // your database name
     await db.collection("contacts").insertOne({
       name,
       email,

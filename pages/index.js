@@ -3,6 +3,7 @@ import Contact from '@/components/Contact'
 import Head from 'next/head'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
+import Footer from '@/components/Footer'
 
 
 function index() {
@@ -10,8 +11,8 @@ function index() {
     <div>
       < Header />
       <Hero />
-      
       <Contact />
+      <Footer />
     </div>
   )
 }
