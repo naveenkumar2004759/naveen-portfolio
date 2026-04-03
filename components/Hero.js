@@ -107,7 +107,52 @@ export default function HeroSection() {
             </div>
           </div>
         </div>
-      </div>
+
+        {/* Floating Stats Cards */}
+            <div className="absolute -top-4 -left-8 glass p-4 rounded-xl shadow-glow animate-float hover-lift card-hover">
+              <div className="text-2xl font-bold gradient-text">3.8</div>
+              <div className="text-sm text-white font-medium">GPA</div>
+            </div>
+            
+            <div className="absolute top-20 -right-8 glass p-4 rounded-xl shadow-glow-purple animate-float delay-150 hover-lift card-hover">
+              <div className="text-2xl font-bold text-green-600">5+</div>
+              <div className="text-sm text-gray-600 font-medium">Projects</div>
+            </div>
+            
+            <div className="absolute -bottom-8 left-4 glass p-4 rounded-xl shadow-glow animate-float delay-300 hover-lift card-hover">
+              <div className="text-2xl font-bold gradient-text-purple">100%</div>
+              <div className="text-sm text-gray-600 font-medium">Dedication</div>
+            </div>
+          {/* Decorative Rings with Animation */}
+        
+         
+
+          <div className="absolute top-1/2 left-3/2 w-[34rem] h-[34rem] border border-cyan-200/100 rounded-full border-dashed animate-orbit-drift -z-10 -translate-x-1/2 -translate-y-1/2"></div>
+       
+          <div className="absolute top-4/3  w-[34rem] h-[34rem] border border-cyan-200/100 rounded-full border-dashed animate-orbit-drift -z-10 -translate-x-1/2 -translate-y-1/2"></div>
+       
+        </div>
+      
+   
     </section>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
