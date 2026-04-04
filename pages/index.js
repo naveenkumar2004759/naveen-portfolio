@@ -5,15 +5,21 @@ import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Lan from '@/components/Lan'
 import Footer from '@/components/Footer'
-
+import Education from '@/components/Education'
+import About from '@/components/About'
+import Project from '@/components/Project'
+import Skill from '@/components/Skill'
 
 function index() {
   return (
-    <div>
+    <div >
       < Header />
-        <Lan />
       <Hero />
-    
+       <Lan />
+        <About />
+          < Skill />
+       <Project />
+    <Education />
       <Contact />
       <Footer />
     </div>

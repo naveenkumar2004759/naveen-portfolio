@@ -38,7 +38,7 @@ export default function Marquee() {
   ];
 
   return (
-    <div className="border-y py-4 overflow-hidden bg-[#07102e] whitespace-nowrap ">
+    <div className="border-y py-4 overflow-hidden bottom-56 bg-[#07102e] whitespace-nowrap ">
       <div
         ref={trackRef}
         className="flex gap-12 w-max"
