@@ -106,19 +106,19 @@ export default function HeroSection() {
         </div>
 
         {/* Floating Stats Cards */}
-            <div className="absolute -top-4 -left-8 glass p-4 rounded-xl shadow-glow animate-float hover-lift card-hover">
-              <div className="text-2xl ml-150 text-white font-bold gradient-text">3.8</div>
-              <div className="text-sm  ml-150 text-white font-medium">GPA</div>
+            <div className="absolute top-4 left-8 glass p-4 rounded-xl shadow-glow animate-float hover-lift card-hover">
+          <div className="text-2xl mt-[-90px] ml-140 text-white font-bold gradient-text animate-pulse">3.8</div>
+              <div className="text-sm  ml-140 text-white font-medium">GPA</div>
             </div>
             
-            <div className="absolute top-20 -right-8 glass p-4 rounded-xl shadow-glow-purple animate-float delay-150 hover-lift card-hover">
+            <div className="absolute top-20 right-8 glass p-4 rounded-xl shadow-glow-purple animate-float delay-150 hover-lift card-hover">
               <div className="text-2xl font-bold text-green-600">5+</div>
               <div className="text-sm text-gray-600 font-medium">Projects</div>
             </div>
             
-            <div className="absolute -bottom-8 left-4 glass p-4 rounded-xl shadow-glow animate-float delay-300 hover-lift card-hover">
+            <div className="absolute bottom-8 left-4 glass p-4 rounded-xl shadow-glow animate-float delay-300 hover-lift card-hover">
               <div className="text-2xl font-bold  ml-150 text-white gradient-text-purple">100%</div>
-              <div className="text-sm text-gray-600  ml-150 font-medium">Dedication</div>
+              <div className="text-sm text-gray-600  ml-150  font-medium">Dedication</div>
             </div>
           {/* Decorative Rings with Animation */}
         
@@ -134,22 +134,3 @@ export default function HeroSection() {
     </section>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
