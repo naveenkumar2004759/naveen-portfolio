@@ -45,7 +45,7 @@ const projects = [
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="py-24 px-6 bg-[#0D0D14]">
+    <section id="projects" className="py-24 px-6 bg-[#07102e]">
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}

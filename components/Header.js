@@ -38,7 +38,7 @@ export default function PortfolioHeader() {
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
-              className="hover:text-indigo-500 transition"
+              className=" text-white  over:text-indigo-500 transition"
             >
               {link}
             </a>

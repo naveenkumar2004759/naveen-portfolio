@@ -35,7 +35,7 @@ const timeline = [
 
 export default function EducationSection() {
   return (
-    <section id="education" className="py-24 px-6 bg-[#0D0D14]">
+    <section id="education" className="py-24 px-6 bg-[#07102e]">
       <div className="max-w-4xl mx-auto">
 
         <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">

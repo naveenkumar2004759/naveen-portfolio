@@ -97,7 +97,7 @@ export default function HeroSection() {
         </div>
 
         {/* RIGHT CONTENT */}
-        <div className="flex justify-center">
+        <div className="flex justify-center mt-[-160px]">
           <div className="w-79 h-79 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl">
             <div className="w-69 h-69 bg-white rounded-full flex items-center justify-center text-4xl font-bold text-blue-600">
               NK
@@ -107,8 +107,8 @@ export default function HeroSection() {
 
         {/* Floating Stats Cards */}
             <div className="absolute -top-4 -left-8 glass p-4 rounded-xl shadow-glow animate-float hover-lift card-hover">
-              <div className="text-2xl font-bold gradient-text">3.8</div>
-              <div className="text-sm text-white font-medium">GPA</div>
+              <div className="text-2xl ml-150 text-white font-bold gradient-text">3.8</div>
+              <div className="text-sm  ml-150 text-white font-medium">GPA</div>
             </div>
             
             <div className="absolute top-20 -right-8 glass p-4 rounded-xl shadow-glow-purple animate-float delay-150 hover-lift card-hover">
@@ -117,8 +117,8 @@ export default function HeroSection() {
             </div>
             
             <div className="absolute -bottom-8 left-4 glass p-4 rounded-xl shadow-glow animate-float delay-300 hover-lift card-hover">
-              <div className="text-2xl font-bold gradient-text-purple">100%</div>
-              <div className="text-sm text-gray-600 font-medium">Dedication</div>
+              <div className="text-2xl font-bold  ml-150 text-white gradient-text-purple">100%</div>
+              <div className="text-sm text-gray-600  ml-150 font-medium">Dedication</div>
             </div>
           {/* Decorative Rings with Animation */}
         

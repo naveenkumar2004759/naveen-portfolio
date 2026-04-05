@@ -10,7 +10,7 @@ const highlights = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 px-6 bg-[#0D0D14]">
+    <section id="about" className="py-24 px-6 bg-[#07102e]">
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
