@@ -43,12 +43,12 @@ const skillCategories = [
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-24 px-6 bg-[#07102e]">
+    <section id="skills" className="py-24 px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900">
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
         <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
-          My{" "}
+          My {" "}
           <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Skills
           </span>
