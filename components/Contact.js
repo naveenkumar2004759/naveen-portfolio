@@ -64,7 +64,7 @@ export default function Contact() {
   <>
   
     <section id="contact"/>
-    <section className="py-20"> 
+    <section className="py-20  bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900"> 
       <h2 className="text-center text-5xl font-bold text-white mb-12" 
         style={{ fontFamily: "'Playfair Display', serif" }}
         data-aos="zoom-in"
