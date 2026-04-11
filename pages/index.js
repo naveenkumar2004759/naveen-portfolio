@@ -9,11 +9,13 @@ import Education from '@/components/Education'
 import About from '@/components/About'
 import Project from '@/components/Project'
 import Skill from '@/components/Skill'
+import ScrollToTop from '@/components/ScrollToTop'
 
 function index() {
   return (
     <div >
       < Header />
+      <ScrollToTop />
       <Hero />
        <Lan />
         <About />
