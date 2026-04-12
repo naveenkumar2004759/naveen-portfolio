@@ -14,21 +14,35 @@ export default function AboutSection() {
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
+        <h2 
+          className="text-3xl md:text-4xl font-bold text-white text-center mt-10 mb-4"
+          data-aos="fade-up"
+          data-aos-easing="ease-in-out"
+        >
           About{" "}
           <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Me
           </span>
         </h2>
 
-        <p className="text-slate-500 text-center mb-16 max-w-md mx-auto">
+        <p 
+          className="text-slate-500 text-center mb-16 max-w-md mx-auto"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-easing="ease-in-out"
+        >
           Get to know me a little better
         </p>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
           
           {/* Image */}
-          <div className="flex justify-center">
+          <div 
+            className="flex justify-center"
+            data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out"
+          >
             <div className="relative group">
 
               {/* Glow */}
@@ -45,7 +59,11 @@ export default function AboutSection() {
           </div>
 
           {/* Content */}
-          <div>
+          <div
+            data-aos="fade-left"
+            data-aos-delay="300"
+            data-aos-easing="ease-in-out"
+          >
             <p className="text-slate-300 leading-relaxed mb-6">
               I'm a Computer Science graduate passionate about{" "}
               <span className="text-purple-400 font-semibold">
@@ -60,12 +78,15 @@ export default function AboutSection() {
 
             {/* Highlights */}
             <div className="grid grid-cols-2 gap-4">
-              {highlights.map((item) => (
+              {highlights.map((item, idx) => (
                 <div
                   key={item.title}
                   className="p-4 rounded-xl bg-[#12121A] border border-[#1E1E2E] 
                   hover:border-purple-500/40 hover:scale-105 
                   transition duration-300 cursor-pointer"
+                  data-aos="fade-up"
+                  data-aos-delay={400 + (idx * 100)}
+                  data-aos-easing="ease-in-out"
                 >
                   <span className="text-2xl mb-2 block">{item.icon}</span>
 

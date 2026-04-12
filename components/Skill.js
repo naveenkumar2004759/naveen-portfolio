@@ -47,14 +47,23 @@ export default function SkillsSection() {
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
+        <h2 
+          className="text-3xl md:text-4xl font-bold text-white text-center mb-4"
+          data-aos="fade-up"
+          data-aos-easing="ease-in-out"
+        >
           My {" "}
           <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Skills
           </span>
         </h2>
 
-        <p className="text-slate-500 text-center mb-16 max-w-md mx-auto">
+        <p 
+          className="text-slate-500 text-center mb-16 max-w-md mx-auto"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-easing="ease-in-out"
+        >
           Technologies I work with
         </p>
 
@@ -66,6 +75,9 @@ export default function SkillsSection() {
               className="p-6 rounded-2xl bg-[#12121A] border border-[#1E1E2E] 
               hover:border-purple-500/40 hover:scale-[1.02] 
               transition duration-300"
+              data-aos="fade-up"
+              data-aos-delay={200 + (idx * 150)}
+              data-aos-easing="ease-in-out"
             >
 
               {/* Title */}

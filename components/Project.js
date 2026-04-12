@@ -49,14 +49,23 @@ export default function ProjectsSection() {
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
+        <h2 
+          className="text-3xl md:text-4xl font-bold text-white text-center mb-4"
+          data-aos="fade-up"
+          data-aos-easing="ease-in-out"
+        >
           My{" "}
           <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Projects
           </span>
         </h2>
 
-        <p className="text-slate-500 text-center mb-16 max-w-md mx-auto">
+        <p 
+          className="text-slate-500 text-center mb-16 max-w-md mx-auto"
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-easing="ease-in-out"
+        >
           Projects I've built during my journey
         </p>
 
@@ -68,6 +77,9 @@ export default function ProjectsSection() {
               className="group rounded-2xl bg-[#12121A] border border-[#1E1E2E] overflow-hidden 
               hover:border-purple-500/40 transition duration-500 
               hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/10"
+              data-aos="fade-up"
+              data-aos-delay={200 + (idx * 150)}
+              data-aos-easing="ease-in-out"
             >
 
               {/* Image */}

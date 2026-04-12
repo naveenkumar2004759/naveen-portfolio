@@ -11,21 +11,22 @@ import Project from '@/components/Project'
 import Skill from '@/components/Skill'
 import ScrollToTop from '@/components/ScrollToTop'
 
-function index() {
+export default function Home() {
   return (
-    <div >
-      < Header />
+    <div>
+      <Head>
+        <title>Naveen's Portfolio</title>
+      </Head>
+      <Header />
       <ScrollToTop />
       <Hero />
-       <Lan />
-        <About />
-          < Skill />
-       <Project />
-    <Education />
+      <Lan />
+      <About />
+      <Skill />
+      <Project />
+      <Education />
       <Contact />
       <Footer />
     </div>
   )
 }
-
-export default index

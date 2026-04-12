@@ -346,7 +346,7 @@ function CartPage({ setPage }) {
                 <p style={{ margin: "3px 0 0", color: "#6b7280", fontSize: 12 }}>Rs.{item.price.toLocaleString()} x {item.qty}</p>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                {["-","","+"]. map((ch, idx) => idx === 1 ? (
+                {["-","","+"].map((ch, idx) => idx === 1 ? (
                   <span key="mid" style={{ width: 24, textAlign: "center", fontWeight: 700, color: "#fff" }}>{item.qty}</span>
                 ) : (
                   <button key={ch} onClick={() => dispatch({ type: idx === 0 ? "DEC" : "INC", id: item.id })} style={{ width: 30, height: 30, borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)", color: "#fff", cursor: "pointer", fontWeight: 700, fontSize: 16 }}>{ch}</button>

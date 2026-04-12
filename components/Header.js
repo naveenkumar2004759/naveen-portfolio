@@ -1,88 +1,171 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
+const NAV_ITEMS = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Skills", id: "skills" },
+  { label: "Projects", id: "projects" },
+  { label: "Education", id: "education" },
+];
+
 export default function PortfolioHeader() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
-  const navLinks = ["Home", "About", "Projects", "Skills"];
-
-  // Detect scroll
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 24);
+
+      const sections = [...NAV_ITEMS, { id: "contact" }]
+        .map((item) => document.getElementById(item.id))
+        .filter(Boolean);
+
+      const currentSection = sections.find((section) => {
+        const top = section.offsetTop - 120;
+        const bottom = top + section.offsetHeight;
+        return window.scrollY >= top && window.scrollY < bottom;
+      });
+
+      if (currentSection) {
+        setActiveSection(currentSection.id);
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/10 text-white backdrop-blur-xl shadow-md"
-          : " bg-[#07102e]  text-black"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        
-        {/* Logo */}
-        <h1 className="text-2xl font-bold">
-          Naveen
-        </h1>
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex space-x-8 font-medium">
-          {navLinks.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className=" text-white  over:text-indigo-500 transition"
-            >
-              {link}
-            </a>
-          ))}
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+
+    if (!element) {
+      return;
+    }
+
+    const headerOffset = 88;
+    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+
+    window.scrollTo({
+      top: elementPosition - headerOffset,
+      behavior: "smooth",
+    });
+
+    setActiveSection(sectionId);
+    setIsMenuOpen(false);
+  };
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-4 py-3 transition-all duration-300 sm:px-6 ${
+          isScrolled
+            ? "border-white/10 bg-slate-950/80 shadow-[0_24px_60px_rgba(2,6,23,0.45)] backdrop-blur-xl"
+            : "border-cyan-400/20 bg-slate-950/45 backdrop-blur-md"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => scrollToSection("home")}
+          className="group flex items-center gap-3 text-left"
+          aria-label="Go to home section"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 text-sm font-black text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.35)]">
+            NK
+          </span>
+          <span>
+            <span className="block text-base font-semibold text-white">
+              Naveen Kumar
+            </span>
+            <span className="block text-xs uppercase tracking-[0.32em] text-cyan-300/80">
+              Full Stack Developer
+            </span>
+          </span>
+        </button>
+
+        <nav className="hidden items-center gap-2 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-white text-slate-950 shadow-[0_10px_30px_rgba(255,255,255,0.16)]"
+                    : "text-slate-200 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Button */}
-        <a
-          href="#contact"
-          className={`hidden md:inline-block px-5 py-2 rounded-full transition ${
-            isScrolled
-              ? "bg-white text-black hover:bg-black hover:text-white"
-              : "bg-black text-black hover:bg-[#00fff2] hover:text-black"
-          }`}
-        >
-          Contact Me
-        </a>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => scrollToSection("contact")}
+            className="hidden rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_14px_30px_rgba(34,211,238,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(59,130,246,0.35)] md:inline-flex"
+          >
+            Let&apos;s Talk
+          </button>
 
-        {/* Mobile Button */}
-        <button
-          className="md:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X /> : <Menu />}
-        </button>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10 lg:hidden"
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div
-          className={`md:hidden px-6 py-4 space-y-4 ${
-            isScrolled ? "bg-black text-white" : "bg-white text-black"
-          }`}
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="block"
-              onClick={() => setIsOpen(false)}
+      {isMenuOpen && (
+        <div className="mx-auto mt-3 max-w-7xl rounded-3xl border border-white/10 bg-slate-950/95 p-4 shadow-[0_24px_70px_rgba(2,6,23,0.55)] backdrop-blur-xl lg:hidden">
+          <nav className="flex flex-col gap-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className={`rounded-2xl px-4 py-3 text-left text-sm font-medium transition ${
+                    isActive
+                      ? "bg-cyan-400 text-slate-950"
+                      : "bg-white/[0.03] text-slate-200 hover:bg-white/[0.08] hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              className="mt-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3 text-sm font-semibold text-slate-950"
             >
-              {link}
-            </a>
-          ))}
+              Contact Me
+            </button>
+          </nav>
         </div>
       )}
     </header>

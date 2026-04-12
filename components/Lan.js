@@ -5,12 +5,13 @@ export default function Marquee() {
 
   useEffect(() => {
     const track = trackRef.current;
+    if (!track) return;
     let animationFrame;
 
     let x = 0;
 
     const animate = () => {
-      x -= 2; // speed control
+      x -= 1.5; // speed control
 
       if (Math.abs(x) >= track.scrollWidth / 2) {
         x = 0; // reset for infinite loop
@@ -38,7 +39,7 @@ export default function Marquee() {
   ];
 
   return (
-    <div className=" mt-[-150px]  overflow-hidden bottom-56 bg-[#07102e] p-8 whitespace-nowrap ">
+    <div className=" mt-[-170px]  overflow-hidden bottom-56 bg-[#07102e] p-8 whitespace-nowrap ">
       <div
         ref={trackRef}
         className="flex gap-12 w-max"
