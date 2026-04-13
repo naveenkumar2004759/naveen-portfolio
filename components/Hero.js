@@ -61,7 +61,7 @@ export default function HeroSection() {
     `}</style>
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-6 pt-20 mt-15 overflow-hidden bg-[#07102e]"
+      className="relative min-h-screen flex items-center justify-center px-6 pt-20 mt-14 overflow-hidden bg-[#07102e]"
     >
       {/* Background Effects */}
       <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse"></div>
@@ -73,7 +73,7 @@ export default function HeroSection() {
           <div className="space-y-6">
            
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mt-[-10px] animate-slide-down">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mt-[-18px] animate-slide-down">
               Hi, I'm <br />
               <span className="inline-block border-r-4 border-cyan-400 blinking-cursor pr-2 py-1">
                 <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
