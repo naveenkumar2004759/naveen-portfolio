@@ -134,50 +134,57 @@ export default function HeroSection() {
           {/* Inner rotating dotted ring */}
           <div className="absolute inset-8 border-2 border-cyan-500/20 border-dotted rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
           
-          {/* Central Glowing Orb */}
-          <div className="relative w-75 h-75 bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-[0_0_60px_rgba(59,130,246,0.5)] animate-[bounce_4s_ease-in-out_infinite]">
-            <div className="w-75 h-75 bg-[#07102e] rounded-full flex items-center justify-center border-4 border-transparent bg-clip-padding relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-tr from-cyan-400/20 to-purple-600/20"></div>
-              <span className="text-5xl font-black italic bg-gradient-to-br from-white to-slate-400 bg-clip-text text-transparent relative z-10">
-                Full Stack
-                <Code className="h-6 w-6 text-cyan-400" />
-              </span>
+          {/* Central Text & Glowing Core */}
+          <div className="relative z-10 flex flex-col items-center justify-center gap-3">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#07102e]/80 border border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.4)] backdrop-blur-xl">
+              <Code className="h-8 w-8 text-cyan-400 animate-pulse" />
             </div>
+            <span className="text-3xl md:text-4xl font-black italic tracking-wide bg-gradient-to-br from-white via-slate-200 to-slate-500 bg-clip-text text-transparent drop-shadow-md">
+              Full Stack
+            </span>
           </div>
 
-          {/* Floating Stats Cards */}
-          <div className="absolute top-4 -left-6 bg-slate-900/60 backdrop-blur-md border border-slate-700/50 p-4 rounded-2xl shadow-xl hover:-translate-y-2 transition-transform duration-300 animate-float">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-cyan-500/20 rounded-lg text-cyan-400">
-                <Code className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-white">5+</div>
-                <div className="text-xs text-slate-400 font-medium">Projects Built</div>
+          {/* Orbiting Tech Stack Badges */}
+          <div className="absolute inset-4 animate-[spin_25s_linear_infinite]">
+            {/* HTML */}
+            <div className="absolute top-0 left-[50%] -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-orange-500/50 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.3)] animate-[spin_25s_linear_infinite_reverse]">
+                <span className="text-[10px] md:text-xs font-bold text-orange-400">HTML</span>
               </div>
             </div>
-          </div>
-          
-          <div className="absolute bottom-10 -right-6 bg-slate-900/60 backdrop-blur-md border border-slate-700/50 p-4 rounded-2xl shadow-xl hover:-translate-y-2 transition-transform duration-300 animate-float delay-150">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-purple-500/20 rounded-lg text-purple-400">
-                <Coffee className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-white">100%</div>
-                <div className="text-xs text-slate-400 font-medium">Dedication</div>
+            
+            {/* CSS */}
+            <div className="absolute top-[25%] left-[93.3%] -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-blue-500/50 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.3)] animate-[spin_25s_linear_infinite_reverse]">
+                <span className="text-[10px] md:text-xs font-bold text-blue-400">CSS</span>
               </div>
             </div>
-          </div>
-
-          <div className="absolute top-1/2 -translate-y-1/2 -right-12 bg-slate-900/60 backdrop-blur-md border border-slate-700/50 p-4 rounded-2xl shadow-xl hover:-translate-y-2 transition-transform duration-300 animate-float delay-300">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-green-500/20 rounded-lg text-green-400">
-                <Sparkles className="w-6 h-6" />
+            
+            {/* JS */}
+            <div className="absolute top-[75%] left-[93.3%] -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-yellow-500/50 rounded-full shadow-[0_0_15px_rgba(234,179,8,0.3)] animate-[spin_25s_linear_infinite_reverse]">
+                <span className="text-[10px] md:text-xs font-bold text-yellow-400">JS</span>
               </div>
-              <div>
-                <div className="text-2xl font-bold text-white">3.8</div>
-                <div className="text-xs text-slate-400 font-medium">GPA</div>
+            </div>
+            
+            {/* React */}
+            <div className="absolute top-[100%] left-[50%] -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-cyan-500/50 rounded-full shadow-[0_0_15px_rgba(6,182,212,0.3)] animate-[spin_25s_linear_infinite_reverse]">
+                <span className="text-[10px] md:text-xs font-bold text-cyan-400">React</span>
+              </div>
+            </div>
+            
+            {/* Node.js */}
+            <div className="absolute top-[75%] left-[6.7%] -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-green-500/50 rounded-full shadow-[0_0_15px_rgba(34,197,94,0.3)] animate-[spin_25s_linear_infinite_reverse]">
+                <span className="text-[10px] md:text-xs font-bold text-green-400 text-center leading-tight">Node</span>
+              </div>
+            </div>
+            
+            {/* MongoDB */}
+            <div className="absolute top-[25%] left-[6.7%] -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-emerald-500/50 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.3)] animate-[spin_25s_linear_infinite_reverse]">
+                <span className="text-[9px] md:text-[10px] font-bold text-emerald-400 text-center leading-none">Mongo<br/>DB</span>
               </div>
             </div>
           </div>
