@@ -10,12 +10,12 @@ const highlights = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 px-6  bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900">
-      <div className="max-w-6xl mx-auto">
+    <section   className="py-24 px-6  bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900">
+      <div  id="about" className="max-w-6xl mx-auto">
 
         {/* Heading */}
         <h2 
-          className="text-3xl md:text-4xl font-bold text-white text-center mt-10 mb-4"
+          className="text-3xl md:text-4xl font-bold text-white text-center mt-35  mb-4"
           data-aos="fade-up"
           data-aos-easing="ease-in-out"
         >
@@ -26,7 +26,9 @@ export default function AboutSection() {
         </h2>
 
         <p 
+       
           className="text-slate-500 text-center mb-16 max-w-md mx-auto"
+          style={{ fontFamily: "'Poppins', sans-serif" }}
           data-aos="fade-up"
           data-aos-delay="100"
           data-aos-easing="ease-in-out"
@@ -63,6 +65,7 @@ export default function AboutSection() {
             data-aos="fade-left"
             data-aos-delay="300"
             data-aos-easing="ease-in-out"
+              style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             <p className="text-slate-300 leading-relaxed mb-6">
               I'm a Computer Science graduate passionate about{" "}

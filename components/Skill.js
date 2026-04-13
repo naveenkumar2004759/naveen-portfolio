@@ -48,7 +48,7 @@ export default function SkillsSection() {
 
         {/* Heading */}
         <h2 
-          className="text-3xl md:text-4xl font-bold text-white text-center mb-4"
+          className="text-3xl mt-[-2rem]  md:text-4xl font-bold text-white text-center mb-4"
           data-aos="fade-up"
           data-aos-easing="ease-in-out"
         >

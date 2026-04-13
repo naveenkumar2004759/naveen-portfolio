@@ -139,7 +139,7 @@ export default function HeroSection() {
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#07102e]/80 border border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.4)] backdrop-blur-xl">
               <Code className="h-8 w-8 text-cyan-400 animate-pulse" />
             </div>
-            <span className="text-3xl md:text-4xl font-black italic tracking-wide bg-gradient-to-br from-white via-slate-200 to-slate-500 bg-clip-text text-transparent drop-shadow-md">
+            <span className="text-3xl md:text-4xl font-black font-sanis italic tracking-wide bg-gradient-to-br from-white via-slate-200 to-slate-500 bg-clip-text text-transparent drop-shadow-md">
               Full Stack
             </span>
           </div>
