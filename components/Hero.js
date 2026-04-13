@@ -61,7 +61,7 @@ export default function HeroSection() {
     `}</style>
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-6 pt-20 mt-10 overflow-hidden bg-[#07102e]"
+      className="relative min-h-screen flex items-center justify-center px-6 pt-20 mt-15 overflow-hidden bg-[#07102e]"
     >
       {/* Background Effects */}
       <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse"></div>
@@ -71,10 +71,7 @@ export default function HeroSection() {
         {/* LEFT CONTENT */}
         <div className="space-y-8 flex flex-col justify-center animate-fade-in">
           <div className="space-y-6">
-            <Badge className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-4 py-2 w-fit  animate-bounce">
-              <Sparkles className="w-4 h-4 mr-2" />
-              🎓 Fresh Graduate
-            </Badge>
+           
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mt-[-10px] animate-slide-down">
               Hi, I'm <br />
@@ -114,7 +111,7 @@ export default function HeroSection() {
           </div>
 
           {/* SOCIAL ICONS */}
-          <div className="flex items-center gap-6 pt-6 border-t border-slate-800/60  animate-fade-in-delay-3">
+          <div className="flex items-center gap-6 pt-6 border-t border-slate-800/60 mt-7 animate-fade-in-delay-3">
             <span className="text-slate-400 font-medium">Connect with me:</span>
             <div className="flex gap-4">
               <a href="#" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-cyan-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">

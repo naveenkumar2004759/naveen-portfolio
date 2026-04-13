@@ -39,7 +39,7 @@ export default function Marquee() {
   ];
 
   return (
-    <div className=" mt-[-170px]  overflow-hidden bottom-56 bg-[#07102e] p-8 whitespace-nowrap ">
+    <div className=" mt-[-195px]  overflow-hidden bottom-56 bg-[#07102e] p-8 whitespace-nowrap ">
       <div
         ref={trackRef}
         className="flex gap-12 w-max"
