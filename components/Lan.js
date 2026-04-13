@@ -28,14 +28,20 @@ export default function Marquee() {
 
   const items = [
     "React",
-    "Three.js",
+    "Tailwind CSS",
     "Next.js",
-    "WebGL",
+    "Vercel",
     "Node.js",
-    "TypeScript",
+    "Express",
     "Figma",
-    "GSAP",
-    "PostgreSQL",
+    "GitHub",
+    "Postman",
+    "MongoDB",
+    "Netlify",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    
   ];
 
   return (
