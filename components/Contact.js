@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
+import { MapPin, Phone, Mail, Send } from "lucide-react";
 
 const contactInfo = [
   {
@@ -17,7 +17,6 @@ const contactInfo = [
     title: "Email Us",
     detail: "naveenkumar24712@gmail.com",
   },
- 
 ];
 
 export default function Contact() {
@@ -48,13 +47,13 @@ export default function Contact() {
       const data = await res.json();
 
       if (res.ok) {
-        setStatus(<p className="text-white bg-green-500 p-3 rounded-lg">Message sent successfully 🎉</p>);
+        setStatus(<p className="text-green-400 bg-green-500/10 border border-green-500/20 p-3 rounded-lg">Message sent successfully 🎉</p>);
         setForm({ name: "", email: "", mobile: "", message: "" });
       } else {
-        setStatus(data.message);
+        setStatus(<p className="text-red-400 bg-red-500/10 border border-red-500/20 p-3 rounded-lg">{data.message}</p>);
       }
     } catch (error) {
-      setStatus("Server error");
+      setStatus(<p className="text-red-400 bg-red-500/10 border border-red-500/20 p-3 rounded-lg">Server error. Please try again later.</p>);
     }
 
     setLoading(false);
@@ -93,7 +92,7 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, name: e.target.value })
               }
-              className="w-full border p-3 rounded-lg"
+            className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-[#00fff2] focus:ring-1 focus:ring-[#00fff2] transition"
             />
 
             <input
@@ -104,7 +103,7 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, email: e.target.value })
               }
-              className="w-full border p-3 rounded-lg"
+            className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-[#00fff2] focus:ring-1 focus:ring-[#00fff2] transition"
             />
 
             <input
@@ -115,7 +114,7 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, mobile: e.target.value })
               }
-              className="w-full border p-3 rounded-lg"
+            className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-[#00fff2] focus:ring-1 focus:ring-[#00fff2] transition"
             />
 
             <textarea
@@ -126,12 +125,12 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, message: e.target.value })
               }
-              className="w-full border p-3 rounded-lg"
+            className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-[#00fff2] focus:ring-1 focus:ring-[#00fff2] transition resize-none"
             />
 
             <button
               disabled={loading}
-              className="w-full bg-[#00fff2] text-black  py-3 rounded-full flex items-center justify-center gap-2"
+            className="w-full bg-[#00fff2] hover:bg-[#00e5d9] hover:shadow-[0_0_20px_rgba(0,255,242,0.4)] text-black font-semibold py-3 rounded-full flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
             >
               <Send className="w-4 h-4" />
               {loading ? "Sending..." : "Send Message"}
@@ -158,13 +157,13 @@ export default function Contact() {
           {contactInfo.map((info) => (
             <div
               key={info.title}
-              className="flex gap-4  p-6 rounded-2xl shadow-sm"
+            className="flex gap-4 p-6 bg-[#12121A]/80 border border-[#1E1E2E] backdrop-blur-md rounded-2xl shadow-lg hover:border-[#00fff2]/50 hover:-translate-y-1 transition duration-300"
             >
-              <div className="w-12 h-12 flex items-center justify-center bg-[#D4845A]/10 text-[#00fff2] rounded-lg">
+            <div className="w-12 h-12 flex items-center justify-center bg-[#00fff2]/10 text-[#00fff2] rounded-lg">
                 {info.icon}
               </div>
               <div>
-                <h4 className="font-semibold  text-white">
+              <h4 className="font-semibold text-white">
                   {info.title}
                 </h4>
                 <p className="text-sm text-white">
