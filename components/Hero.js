@@ -84,7 +84,7 @@ export default function HeroSection() {
 
             <h2 className="text-xl md:text-2xl text-slate-300 flex mt-[-4px] items-center gap-3 font-medium animate-slide-up">
               <Code className="h-6 w-6 text-cyan-400" />
-              Aspiring Full Stack Developer
+              Full Stack Developer With Vibe Coding
             </h2>
 
             <p className="text-slate-400 mt-[-10px] text-lg max-w-lg leading-relaxed animate-fade-in-delay">
@@ -104,17 +104,22 @@ export default function HeroSection() {
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <button className="group px-6 py-3 border border-slate-600 text-slate-300 hover:text-white hover:border-cyan-400 hover:bg-cyan-950/30 font-medium rounded-full transition-all hover:-translate-y-1 flex items-center">
+            <a 
+              href="/Agile.Assignment.pdf" 
+                  target="_blank"
+             
+              className="group px-6 py-3 border border-slate-600 text-slate-300 hover:text-white hover:border-cyan-400 hover:bg-cyan-950/30 font-medium rounded-full transition-all hover:-translate-y-1 flex items-center"
+            >
               <Download className="mr-2 h-5 w-5 group-hover:-translate-y-1 transition-transform" />
               Resume
-            </button>
+            </a>
           </div>
 
           {/* SOCIAL ICONS */}
           <div className="flex items-center gap-6 pt-6 border-t border-slate-800/60 mt-7 animate-fade-in-delay-3">
             <span className="text-slate-400 font-medium">Connect with me:</span>
             <div className="flex gap-4">
-              <a href="#" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-cyan-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
+              <a href="https://github.com/naveenkumar2004759?tab=overview&from=2026-04-01&to=2026-04-18" target="_blank" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-cyan-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
                 <Github className="w-5 h-5" />
               </a>
               <a href="#" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-blue-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
