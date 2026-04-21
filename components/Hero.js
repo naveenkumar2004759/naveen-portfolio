@@ -11,6 +11,7 @@ import {
   Sparkles,
   Code,
   Coffee,
+  Instagram,
 } from "lucide-react";
 
 export default function HeroSection() {
@@ -69,11 +70,15 @@ export default function HeroSection() {
 
       <div className="relative z-10 w-full max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
         {/* LEFT CONTENT */}
-        <div className="space-y-8 flex flex-col justify-center animate-fade-in">
+        <div className="space-y-8 flex flex-col justify-center animate-fade-in"
+        >
           <div className="space-y-6">
            
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mt-[-18px] animate-slide-down">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mt-[-18px] animate-slide-down" 
+              data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out" >
               Hi, I'm <br />
               <span className="inline-block border-r-4 border-cyan-400 blinking-cursor pr-2 py-1">
                 <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
@@ -82,12 +87,12 @@ export default function HeroSection() {
               </span>
             </h1>
 
-            <h2 className="text-xl md:text-2xl text-slate-300 flex mt-[-4px] items-center gap-3 font-medium animate-slide-up">
+            <h2 className="text-xl md:text-2xl text-slate-300 flex mt-[-4px] items-center gap-3 font-medium animate-slide-up ">
               <Code className="h-6 w-6 text-cyan-400" />
-              Full Stack Developer With Vibe Coding
+              Full Stack Developer
             </h2>
 
-            <p className="text-slate-400 mt-[-10px] text-lg max-w-lg leading-relaxed animate-fade-in-delay">
+            <p className="text-slate-400 mt-[-10px] text-lg max-w-lg leading-relaxed ">
               Passionate about building modern web applications using React,
               Java, and full-stack technologies. I love creating clean and
               user-friendly interfaces.
@@ -125,8 +130,8 @@ export default function HeroSection() {
               <a href="#" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-blue-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="#" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-purple-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
-                <Mail className="w-5 h-5" />
+              <a href="https://www.instagram.com/_nxvn._04/" target="_blank" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-purple-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
+                <Instagram className="w-5 h-5" />
               </a>
             </div>
           </div>

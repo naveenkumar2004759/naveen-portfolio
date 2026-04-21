@@ -70,7 +70,10 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-20 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900"> 
-      <h2 className="text-center text-5xl font-bold text-white mb-12">
+      <h2 className="text-center text-5xl font-bold text-white mb-12"
+        data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out">
         Let's Start a Conversation
       </h2>
 
@@ -78,11 +81,17 @@ export default function Contact() {
 
         {/* Form */}
         <div className="text-white rounded-2xl p-8">
-          <h3 className="text-2xl text-[#00fff2] font-semibold mb-6">
+          <h3 className="text-2xl text-[#00fff2] font-semibold mb-6"
+            data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out">
             Send Me a Message
           </h3>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4"
+            data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out">
 
             <input
               type="text"
@@ -142,7 +151,10 @@ export default function Contact() {
 
         {/* Info */}
         <div className="space-y-6">
-          <h2 className="text-center text-3xl font-bold text-[#00fff2] mb-8 mt-8">
+          <h2 className="text-center text-3xl font-bold text-[#00fff2] mb-8 mt-8"
+            data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out">
             Contact Information
           </h2>
 
@@ -150,6 +162,9 @@ export default function Contact() {
             <div
               key={info.title}
               className="flex gap-4 p-6 bg-[#12121A]/80 border border-[#1E1E2E] rounded-2xl"
+                data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out"
             >
               <div className="w-12 h-12 flex items-center justify-center bg-[#00fff2]/10 text-[#00fff2] rounded-lg">
                 {info.icon}

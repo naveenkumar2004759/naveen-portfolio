@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Github, ExternalLink } from "lucide-react";
+
 const PROJECT_ECOMMERCE =
   "https://mgx-backend-cdn.metadl.com/generate/images/1020940/2026-04-02/b6930815-7f8a-4858-bad2-549f83eb4d4e.png";
 
@@ -44,13 +47,30 @@ const projects = [
 ];
 
 export default function ProjectsSection() {
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const next = () => setActiveIndex((prev) => (prev + 1) % projects.length);
+  const prev = () => setActiveIndex((prev) => (prev - 1 + projects.length) % projects.length);
+
+  // Auto-play functionality
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % projects.length);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
   return (
-    <section id="projects" className="py-24 px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900">
+    <section id="projects" className="relative py-24 px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 overflow-hidden">
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
         <h2 
-          className="text-3xl mt-[-2rem]  md:text-4xl font-bold text-white text-center mb-4"
+          className="text-3xl mt-[-4rem]  md:text-4xl font-bold text-white text-center mb-4"
           data-aos="fade-up"
           data-aos-easing="ease-in-out"
         >
@@ -69,18 +89,41 @@ export default function ProjectsSection() {
           Projects I've built during my journey
         </p>
 
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group rounded-2xl bg-[#12121A] border border-[#1E1E2E] overflow-hidden 
-              hover:border-purple-500/40 transition duration-500 
-              hover:-translate-y-2 hover:shadow-xl hover:shadow-purple-500/10"
-              data-aos="fade-up"
-              data-aos-delay={200 + (idx * 150)}
-              data-aos-easing="ease-in-out"
-            >
+        {/* Circular 3D Carousel Container */}
+        <div 
+          className="relative w-full mt-[-100px] h-[500px] md:h-[550px] flex items-center justify-center [perspective:1200px]"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          {projects.map((project, index) => {
+            const total = projects.length;
+            // Calculate circular distance from active index
+            let offset = (index - activeIndex) % total;
+            if (offset > Math.floor(total / 2)) offset -= total;
+            if (offset < -Math.floor(total / 2)) offset += total;
+
+            const isActive = offset === 0;
+            const isHidden = Math.abs(offset) > 1;
+
+            return (
+              <div
+                key={index}
+                onClick={() => !isActive && setActiveIndex(index)}
+                className="absolute w-full max-w-[280px] sm:max-w-[320px] md:max-w-[380px] lg:max-w-[420px] transition-all duration-700 ease-out"
+                style={{
+                  transform: `translateX(calc(${offset * 105}%)) scale(${1 - Math.abs(offset) * 0.2}) rotateY(${offset * -20}deg)`,
+                  zIndex: 10 - Math.abs(offset),
+                  opacity: isHidden ? 0 : isActive ? 1 : 0.4,
+                  pointerEvents: isHidden ? "none" : "auto",
+                }}
+              >
+                <div 
+                  className={`w-full h-full rounded-3xl bg-[#12121A]/80 backdrop-blur-xl border border-white/10 overflow-hidden transition-all duration-500 
+                    ${isActive 
+                      ? "hover:border-cyan-400/50 hover:shadow-[0_0_40px_rgba(34,211,238,0.2)] hover:-translate-y-2 cursor-default" 
+                      : "grayscale-[60%] hover:grayscale-[20%] hover:border-white/30 cursor-pointer"
+                    }`}
+                >
 
               {/* Image */}
               <div className="h-48 bg-[#1A1A24] overflow-hidden">
@@ -92,7 +135,7 @@ export default function ProjectsSection() {
                   />
                 ) : (
                   <div className="flex items-center justify-center h-full text-5xl opacity-30">
-                    {idx === 2 ? "📋" : "📝"}
+                    {index === 2 ? "📋" : "📝"}
                   </div>
                 )}
               </div>
@@ -124,25 +167,62 @@ export default function ProjectsSection() {
                   <a
                     href={project.github}
                     target="_blank"
-                    className="text-slate-400 hover:text-white transition"
+                    onClick={(e) => !isActive && e.preventDefault()}
+                  className="flex items-center gap-2 text-slate-400 hover:text-white transition"
                   >
+                  <Github size={16} />
                     GitHub
                   </a>
 
                   <a
                     href={project.demo}
                     target="_blank"
-                    className="text-slate-400 hover:text-cyan-400 transition"
+                    onClick={(e) => !isActive && e.preventDefault()}
+                  className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition"
                   >
+                  <ExternalLink size={16} />
                     Live Demo
                   </a>
                 </div>
 
               </div>
-            </div>
-          ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
+        {/* Circular Carousel Controls */}
+        <div className="flex justify-center items-center mt-[-60px] gap-6" data-aos="fade-up" data-aos-delay="150">
+          <button 
+            onClick={prev} 
+            className="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-cyan-500/20 hover:border-cyan-400/50 hover:text-cyan-400 transition-all text-white shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(34,211,238,0.2)]"
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          {/* Pagination Dots */}
+          <div className="flex gap-3">
+            {projects.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveIndex(idx)}
+                className={`transition-all duration-500 rounded-full ${
+                  activeIndex === idx 
+                    ? "w-8 h-2.5 bg-gradient-to-r from-cyan-400 to-blue-500 shadow-[0_0_15px_rgba(34,211,238,0.6)]" 
+                    : "w-2.5 h-2.5 bg-white/20 hover:bg-white/40"
+                }`}
+              />
+            ))}
+          </div>
+
+          <button 
+            onClick={next} 
+            className="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-cyan-500/20 hover:border-cyan-400/50 hover:text-cyan-400 transition-all text-white shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(34,211,238,0.2)]"
+          >
+            <ChevronRight size={24} />
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -38,19 +38,29 @@ export default function EducationSection() {
     <section id="education" className="py-24 px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900">
       <div className="max-w-4xl mt-[-2rem] mx-auto">
 
-        <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4"
+          data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out">
+          
           Education &{" "}
           <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Certifications
           </span>
         </h2>
 
-        <p className="text-slate-500 text-center mb-16 max-w-md mx-auto">
+        <p className="text-slate-500 text-center mb-16 max-w-md mx-auto" 
+          data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out">
           My academic background and certifications
         </p>
 
         {/* Timeline */}
-        <div className="relative">
+        <div className="relative"
+          data-aos="fade-right"
+            data-aos-delay="200"
+            data-aos-easing="ease-in-out">
 
           {/* Line */}
           <div className="absolute left-4 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 via-cyan-500 to-transparent" />

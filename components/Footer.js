@@ -64,44 +64,7 @@ export default function Footer() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-20">
-        <div className="grid gap-6 rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-[0_28px_80px_rgba(2,6,23,0.45)] backdrop-blur-xl lg:grid-cols-[1.5fr_0.9fr] lg:p-10">
-          <div className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-300">
-              <Sparkles className="h-4 w-4" />
-              Let&apos;s build something memorable
-            </div>
-
-            <div className="space-y-3">
-              <h2 className="max-w-2xl text-3xl font-bold leading-tight text-white md:text-4xl">
-                Need a responsive portfolio, landing page, or full-stack web app?
-              </h2>
-              <p className="max-w-2xl text-base leading-7 text-slate-300">
-                I enjoy turning ideas into polished digital experiences with clean UI,
-                modern frontend tooling, and practical full-stack development.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col justify-center gap-3 sm:flex-row lg:flex-col">
-            <button
-              type="button"
-              onClick={() => scrollToSection("contact")}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_16px_36px_rgba(34,211,238,0.25)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(59,130,246,0.32)]"
-            >
-              Start a Conversation
-              <Send className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scrollToSection("projects")}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
-            >
-              View My Work
-              <Code className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+        
 
         <div className="grid gap-10 border-t border-white/10 pt-12 lg:grid-cols-[1.2fr_0.8fr_1fr]">
           <div className="space-y-5">
@@ -193,14 +156,6 @@ export default function Footer() {
             Copyright {currentYear} Naveen Kumar. Built with Next.js, React, and Tailwind CSS.
           </p>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection("home")}
-            className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] hover:text-white md:self-auto"
-          >
-            Back to top
-            <ArrowUp className="h-4 w-4" />
-          </button>
         </div>
       </div>
     </footer>
