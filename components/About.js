@@ -80,24 +80,34 @@ export default function AboutSection() {
             </p>
 
             {/* Highlights */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-6">
               {highlights.map((item, idx) => (
                 <div
                   key={item.title}
-                  className="p-4 rounded-xl bg-[#12121A] border border-[#1E1E2E] 
-                  hover:border-purple-500/40 hover:scale-105 
-                  transition duration-300 cursor-pointer"
+                  className="group relative p-5 rounded-2xl bg-white/5 border border-white/10 
+                  hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(192,132,252,0.1)] hover:-translate-y-2 
+                  transition-all duration-300 cursor-pointer overflow-hidden"
                   data-aos="fade-up"
                   data-aos-delay={400 + (idx * 100)}
                   data-aos-easing="ease-in-out"
                 >
-                  <span className="text-2xl mb-2 block">{item.icon}</span>
+                  {/* Shimmer effect */}
+                  <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent 
+                  -translate-x-full skew-x-[-20deg] group-hover:translate-x-[250%] 
+                  transition-transform duration-700 ease-in-out pointer-events-none" />
+                  
+                  {/* Content */}
+                  <div className="relative flex flex-col items-center text-center">
+                    <span className="text-4xl mb-4 block group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-300">
+                      {item.icon}
+                    </span>
 
-                  <h4 className="text-white font-semibold text-sm">
-                    {item.title}
-                  </h4>
+                    <h4 className="text-white font-bold text-base mb-1">
+                      {item.title}
+                    </h4>
 
-                  <p className="text-slate-500 text-xs">{item.desc}</p>
+                    <p className="text-slate-400 text-xs">{item.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
