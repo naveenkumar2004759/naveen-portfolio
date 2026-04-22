@@ -89,7 +89,7 @@ export default function PortfolioHeader() {
               Naveen Kumar
             </span>
             <span className="block text-xs uppercase tracking-[0.32em] text-cyan-300/80">
-              Full Stack Developer
+              Mern Stack Developer
             </span>
           </span>
         </button>

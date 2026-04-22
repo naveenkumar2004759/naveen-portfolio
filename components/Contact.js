@@ -69,7 +69,9 @@ export default function Contact() {
   };
 
   return (
+    
     <section id="contact" className="py-20 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900"> 
+    
       <h2 className="text-center text-5xl font-bold text-white mb-12"
         data-aos="fade-right"
             data-aos-delay="200"

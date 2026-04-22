@@ -89,7 +89,7 @@ export default function HeroSection() {
 
             <h2 className="text-xl md:text-2xl text-slate-300 flex mt-[-4px] items-center gap-3 font-medium animate-slide-up ">
               <Code className="h-6 w-6 text-cyan-400" />
-              Full Stack Developer
+              Mern Stack Developer
             </h2>
 
             <p className="text-slate-400 mt-[-10px] text-lg max-w-lg leading-relaxed ">
@@ -150,7 +150,7 @@ export default function HeroSection() {
               <Code className="h-8 w-8 text-cyan-400 animate-pulse" />
             </div>
             <span className="text-3xl md:text-4xl font-black font-sanis italic tracking-wide bg-gradient-to-br from-white via-slate-200 to-slate-500 bg-clip-text text-transparent drop-shadow-md">
-              Full Stack
+              Mern Stack
             </span>
           </div>
 
