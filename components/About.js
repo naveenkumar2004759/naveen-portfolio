@@ -15,12 +15,12 @@ export default function AboutSection() {
 
         {/* Heading */}
         <h2 
-          className="text-3xl md:text-4xl font-bold text-white text-center mt-35  mb-4"
+          className="text-3xl md:text-4xl font-bold text-white text-center mt-12  mb-4"
           data-aos="fade-up"
           data-aos-easing="ease-in-out"
         >
           About{" "}
-          <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r mt-10 from-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Me
           </span>
         </h2>

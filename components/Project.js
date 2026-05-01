@@ -18,6 +18,15 @@ const projects = [
     demo: "#",
   },
   {
+    title: "CakeLicious — Online Cake Shop",
+    description:
+      "A delightful online cake shopping website with custom orders.",
+    image: "",
+    tags: ["React", "Next.js", "Stripe", "MongoDB"],
+    github: "https://github.com",
+    demo: "https://caketail.vercel.app/ ",
+  },
+  {
     title: "ChatVibe — Real-Time Chat App",
     description:
       "Real-time chat app with groups, typing indicator & media sharing.",
@@ -137,7 +146,7 @@ export default function ProjectsSection() {
                   />
                 ) : (
                   <div className="flex items-center justify-center h-full text-5xl opacity-30">
-                    {index === 2 ? "📋" : "📝"}
+                    {index === 1 ? "🎂" : index === 3 ? "📋" : "📝"}
                   </div>
                 )}
               </div>

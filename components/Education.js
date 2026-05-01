@@ -1,34 +1,36 @@
 const timeline = [
   {
-    year: "2020 — 2024",
-    title: "B.Tech in Computer Science & Engineering",
-    institution: "ABC Institute of Technology",
+    year: "2020 — 2022",
+    title:"Higher Secondary (12th Grade)",
+    institution: "kongu vellalar Matric Higher Secondary School - Tirupur",
     description:
-      "Graduated with a strong foundation in data structures, algorithms, web development, and software engineering.",
+     "Focused on Economics, Commerce and Accountancy. Scored 75%+.",
     type: "education",
   },
   {
-    year: "2018 — 2020",
-    title: "Higher Secondary (12th Grade)",
-    institution: "XYZ Senior Secondary School",
+    year: "2022 — 2025",
+    title: "Bachelor of Commerce With Information Technology (B.Com IT)",
+    institution: "Sri Ramakrishna College of Arts & Science  (Autonomous) - Coimbatore",
     description:
-      "Focused on Mathematics, Physics, and Computer Science. Scored 90%+.",
+      "Graduated with a strong foundation in commerce and information technology. CGPA: 7.55/10.",
     type: "education",
   },
   {
-    year: "2023",
-    title: "Meta Front-End Developer Certificate",
-    institution: "Coursera — Meta",
+    year: "2025-Present",
+    title: "Master of Computer Applications (MCA)",
+    subtitle: "Pursuing",
+    institution: "Nandha Engineering College (Autonomous) - Erode",
     description:
-      "Learned React, JavaScript, version control, and UI/UX.",
-    type: "certification",
+      "Pursuing advanced studies in computer applications with a focus on modern web development.",
+     
+    type: "education",
   },
   {
-    year: "2023",
-    title: "MongoDB Developer Certification",
-    institution: "MongoDB University",
+    year: "2026",
+    title: "Full Stack Developer (MERN Stack) Certification",
+    institution: "IACT - Indian Academy of Computer Technology",
     description:
-      "Covered CRUD, aggregation, and data modeling.",
+      "Comprehensive training in MongoDB, Express.js, React, and Node.js. Built real-world applications covering RESTful APIs, CRUD operations, aggregation, and data modeling.",
     type: "certification",
   },
 ];
@@ -95,16 +97,23 @@ export default function EducationSection() {
                         {item.year}
                       </span>
 
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-black bg-green-500 px-2 py-0.5 rounded-full">
+                        {item.subtitle}
+                      </span>
+
+                      <span className="text-xs text-slate-300">
                         {item.type === "certification"
                           ? "📜 Certificate"
                           : "🎓 Education"}
                       </span>
+
+                     
                     </div>
 
                     <h3 className="text-white font-bold text-base mb-1">
                       {item.title}
                     </h3>
+                    
 
                     <p className="text-cyan-400 text-sm mb-2">
                       {item.institution}

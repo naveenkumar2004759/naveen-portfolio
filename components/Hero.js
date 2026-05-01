@@ -55,6 +55,7 @@ export default function HeroSection() {
       .blinking-cursor {
         animation: blinkingCursor 0.8s step-end infinite;
       }
+        
       @keyframes blinkingCursor {
         0%, 100% { border-right-color: #22d3ee; }
         50% { border-right-color: transparent; }
