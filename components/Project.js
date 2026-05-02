@@ -7,6 +7,8 @@ const PROJECT_ECOMMERCE =
 const PROJECT_CHAT =
   "https://mgx-backend-cdn.metadl.com/generate/images/1020940/2026-04-02/f7ac4bdc-ddfa-4953-8834-73cf2aeae7a3.png";
 
+const PROJECT_CAKE="cake.png";  
+
 const projects = [
   {
     title: "ShopZone — E-Commerce Platform",
@@ -21,9 +23,9 @@ const projects = [
     title: "CakeLicious — Online Cake Shop",
     description:
       "A delightful online cake shopping website with custom orders.",
-    image: "",
-    tags: ["React", "Next.js", "Stripe", "MongoDB"],
-    github: "https://github.com",
+    image: PROJECT_CAKE,
+    tags: ["React", "Next.js", "React", "MongoDB"],
+    github: "https://github.com/naveenkumar2004759/caketail",
     demo: "https://caketail.vercel.app/ ",
   },
   {
