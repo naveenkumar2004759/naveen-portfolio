@@ -10,6 +10,7 @@ import About from '@/components/About'
 import Project from '@/components/Project'
 import Skill from '@/components/Skill'
 import ScrollToTop from '@/components/ScrollToTop'
+import CustomCursor from '@/components/CustomCursor'
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <Head>
         <title>Naveen's Portfolio</title>
       </Head>
+      <CustomCursor />
       <Header />
       <ScrollToTop />
       <Hero />

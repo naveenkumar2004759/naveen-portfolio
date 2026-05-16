@@ -111,7 +111,7 @@ export default function HeroSection() {
             </button>
 
             <a 
-              href="/Agile.Assignment.pdf" 
+              href="/Agile Assignment.pdf" 
                   target="_blank"
              
               className="group px-6 py-3 border border-slate-600 text-slate-300 hover:text-white hover:border-cyan-400 hover:bg-cyan-950/30 font-medium rounded-full transition-all hover:-translate-y-1 flex items-center"
