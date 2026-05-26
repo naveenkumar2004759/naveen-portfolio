@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Github, ExternalLink } from "lucide-react";
 
-const PROJECT_ECOMMERCE =
-  "https://mgx-backend-cdn.metadl.com/generate/images/1020940/2026-04-02/b6930815-7f8a-4858-bad2-549f83eb4d4e.png";
+const PROJECT_ECOMMERCE ="ecommerce.png";
 
 const PROJECT_CHAT =
   "https://mgx-backend-cdn.metadl.com/generate/images/1020940/2026-04-02/f7ac4bdc-ddfa-4953-8834-73cf2aeae7a3.png";
 
 const PROJECT_CAKE="cake.png";  
 
+
 const projects = [
   {
-    title: "ShopZone — E-Commerce Platform",
+    title: "NovaMart — E-Commerce Platform",
     description:
-      "Full-featured e-commerce app with cart, auth, payments & admin dashboard.",
+      "Amazon-inspired e-commerce platform featuring product search, shopping cart, user authentication, secure checkout, and an admin dashboard.",
     image: PROJECT_ECOMMERCE,
     tags: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com",
-    demo: "#",
+    github: "https://github.com/naveenkumar2004759/ecommerce",
+    demo: "https://novaecommercee.netlify.app/",
   },
   {
     title: "CakeLicious — Online Cake Shop",
