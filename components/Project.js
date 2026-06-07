@@ -3,8 +3,7 @@ import { ChevronLeft, ChevronRight, Github, ExternalLink } from "lucide-react";
 
 const PROJECT_ECOMMERCE ="ecommerce.png";
 
-const PROJECT_CHAT =
-  "https://mgx-backend-cdn.metadl.com/generate/images/1020940/2026-04-02/f7ac4bdc-ddfa-4953-8834-73cf2aeae7a3.png";
+const PROJECT_CHAT= "Hotel.png";
 
 const PROJECT_CAKE="cake.png";  
 
@@ -29,13 +28,13 @@ const projects = [
     demo: "https://caketail.vercel.app/ ",
   },
   {
-    title: "ChatVibe — Real-Time Chat App",
+    title: "Hotel Management System",
     description:
-      "Real-time chat app with groups, typing indicator & media sharing.",
+      "A comprehensive solution for managing hotel operations, including room reservations, guest management, and billing.",
     image: PROJECT_CHAT,
     tags: ["React", "Socket.io", "Node.js"],
-    github: "https://github.com",
-    demo: "#",
+    github: "https://github.com/naveenkumar2004759/hotel-managementt",
+    demo: "https://hotel-managementt-lake.vercel.app/",
   },
   {
     title: "TaskFlow — Project Tool",
