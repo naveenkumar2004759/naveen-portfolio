@@ -205,7 +205,7 @@ export default function ProjectsSection() {
         </div>
 
         {/* Circular Carousel Controls */}
-        <div className="flex justify-center items-center mt-8 lg:mt-[-60px] gap-6" data-aos="fade-up" data-aos-delay="150">
+        <div className="flex justify-center items-center  lg:mt-[-40px] gap-6" data-aos="fade-up" data-aos-delay="150">
           <button 
             onClick={prev} 
             className="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-cyan-500/20 hover:border-cyan-400/50 hover:text-cyan-400 transition-all text-white shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(34,211,238,0.2)]"

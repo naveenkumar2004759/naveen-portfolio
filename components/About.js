@@ -1,8 +1,7 @@
 const PROFILE_IMG =
-  "https://mgx-backend-cdn.metadl.com/generate/images/1020940/2026-04-02/3b8dabc1-c678-4dd8-8172-277250e467fc.png";
-
+ "10005685961.jpg.jpeg"; // Replace with your actual profile image path
 const highlights = [
-  { icon: "🎓", title: "B.Tech in CS", desc: "Computer Science Graduate" },
+  { icon: "🎓", title: "MCA", desc: "Computer Science Student" },
   { icon: "💻", title: "MERN Stack", desc: "Full Stack Development" },
   { icon: "🚀", title: "Quick Learner", desc: "Adaptable & Curious" },
   { icon: "🤝", title: "Team Player", desc: "Collaborative Mindset" },
@@ -60,6 +59,11 @@ export default function AboutSection() {
                 className="relative w-72 h-72 md:w-80 md:h-80 object-cover rounded-2xl border-2 border-[#1E1E2E] transform transition duration-500 group-hover:scale-105"
               />
 
+              {/* Name Tooltip on Hover */}
+              <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300">
+                <p className="text-white text-2xl font-bold">Naveenkmar</p>
+              </div>
+
             </div>
           </div>
 
@@ -71,7 +75,7 @@ export default function AboutSection() {
               style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             <p className="text-slate-300 leading-relaxed mb-6">
-              I'm a Computer Science graduate passionate about{" "}
+              I'm a Computer Science Student passionate about{" "}
               <span className="text-purple-400 font-semibold">
                 Full Stack Development
               </span>{" "}
@@ -79,7 +83,7 @@ export default function AboutSection() {
             </p>
 
             <p className="text-slate-400 mb-8">
-              I build modern, responsive web apps and enjoy solving real-world problems with clean code.
+              I build modern, responsive web applications and enjoy solving real-world problems with clean code.
             </p>
 
             {/* Highlights */}

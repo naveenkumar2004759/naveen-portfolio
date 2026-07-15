@@ -95,7 +95,7 @@ export default function HeroSection() {
 
             <p className="text-slate-400 mt-[-10px] text-lg max-w-lg leading-relaxed ">
               Passionate about building modern web applications using React,
-              Java, and full-stack technologies. I love creating clean and
+              HTML & CSS, and full-stack technologies. I love creating clean and
               user-friendly interfaces.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function HeroSection() {
             </button>
 
             <a 
-              href="/Agile Assignment.pdf" 
+              href="/Naveen's_Resume.pdf" 
                   target="_blank"
              
               className="group px-6 py-3 border border-slate-600 text-slate-300 hover:text-white hover:border-cyan-400 hover:bg-cyan-950/30 font-medium rounded-full transition-all hover:-translate-y-1 flex items-center"
@@ -128,7 +128,7 @@ export default function HeroSection() {
               <a href="https://github.com/naveenkumar2004759?tab=overview&from=2026-04-01&to=2026-04-18" target="_blank" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-cyan-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
                 <Github className="w-5 h-5" />
               </a>
-              <a href="#" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-blue-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
+              <a href="https://www.linkedin.com/in/naveenkumar-r-1b3384422/?skipRedirect=true" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-blue-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
                 <Linkedin className="w-5 h-5" />
               </a>
               <a href="https://www.instagram.com/_nxvn._04/" target="_blank" className="p-2.5 bg-slate-800/50 text-slate-300 rounded-full hover:bg-purple-500 hover:text-white transition-all hover:-translate-y-1 shadow-lg border border-slate-700/50">
