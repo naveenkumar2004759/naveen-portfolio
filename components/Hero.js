@@ -71,7 +71,7 @@ export default function HeroSection() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto grid gap-8 lg:grid-cols-2 lg:gap-12 items-center">
           {/* LEFT CONTENT */}
-          <div className="space-y-6 sm:space-y-8 flex flex-col justify-center text-center lg:text-left animate-fade-in order-2 lg:order-1">
+          <div className="space-y-6 sm:space-y-8 flex flex-col justify-center text-center lg:text-left animate-fade-in order-1 lg:order-1">
             <div className="space-y-4 sm:space-y-6">
               <h1
                 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight animate-slide-down"
@@ -137,7 +137,7 @@ export default function HeroSection() {
           </div>
 
           {/* RIGHT CONTENT - CREATIVE VISUAL */}
-          <div className="relative w-full max-w-[260px] sm:max-w-md mx-auto aspect-square flex items-center justify-center mt-2 sm:mt-6 lg:mt-[-150] order-1 lg:order-2">
+          <div className="relative w-full max-w-[260px] sm:max-w-md mx-auto aspect-square flex items-center justify-center mt-2 sm:mt-6 lg:mt-[-130] order-2 lg:order-2">
             {/* Outer rotating dashed ring */}
             <div className="absolute inset-0 border-2 border-slate-700/50 border-dashed rounded-full animate-[spin_20s_linear_infinite]"></div>
             {/* Inner rotating dotted ring */}

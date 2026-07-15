@@ -27,12 +27,12 @@ export default function ScrollToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className={`fixed bottom-8 right-8 z-50 p-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-purple-500/30 transition-all duration-300 hover:scale-110 hover:shadow-purple-500/50 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
+      className={`fixed bottom-4 right-4 z-50 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 p-3 text-white shadow-lg shadow-purple-500/30 transition-all duration-300 hover:scale-110 hover:shadow-purple-500/50 sm:bottom-8 sm:right-8 ${
+        isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-10 opacity-0"
       }`}
       aria-label="Scroll to top"
     >
-      <ArrowUp className="h-6 w-6" />
+      <ArrowUp className="h-5 w-5 sm:h-6 sm:w-6" />
     </button>
   );
 }
