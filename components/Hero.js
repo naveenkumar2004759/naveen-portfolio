@@ -79,7 +79,7 @@ export default function HeroSection() {
                 data-aos-delay="200"
                 data-aos-easing="ease-in-out"
               >
-              I'm , <br className="hidden sm:block" />
+              I'm  <br className="hidden sm:block" />
                 <span className="inline-block border-r-4 border-cyan-400 blinking-cursor pr-2 py-1 mt-2 sm:mt-0">
                   <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
                     {displayText || "\u200B"}
