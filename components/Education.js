@@ -28,7 +28,7 @@ const timeline = [
   {
     year: "2026",
     title: "Full Stack Developer (MERN Stack) Certification",
-    institution: "IACT - Indian Academy of Computer Technology",
+    institution: "Hazhtech CDC -TIRUPUR",
     description:
       "Comprehensive training in MongoDB, Express.js, React, and Node.js. Built real-world applications covering RESTful APIs, CRUD operations, aggregation, and data modeling.",
     type: "certification",
