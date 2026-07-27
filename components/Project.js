@@ -45,15 +45,7 @@ const projects = [
     github: "https://github.com/naveenkumar2004759/todo",
     demo: "https://todo-flame-iota-57.vercel.app/",
   },
-  {
-    title: "DevBlog — Blogging Platform",
-    description:
-      "Blog platform with editor, likes, comments & profiles.",
-    image: "",
-    tags: ["React", "Node.js"],
-    github: "https://github.com",
-    demo: "#",
-  },
+  
 ];
 
 export default function ProjectsSection() {
