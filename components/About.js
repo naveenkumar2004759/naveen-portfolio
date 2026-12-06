@@ -1,5 +1,5 @@
 const PROFILE_IMG =
- "10005685961.jpg.jpeg"; // Replace with your actual profile image path
+  "/10005685961.jpg.jpeg"; // Profile image path
 const highlights = [
   { icon: "🎓", title: "MCA", desc: "Computer Science Student" },
   { icon: "💻", title: "MERN Stack", desc: "Full Stack Development" },
@@ -11,17 +11,17 @@ export default function AboutSection() {
   return (
   <>
    
-    <section className="py-16 px-4 sm:px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900">
+    <section className="py-16 px-4 sm:px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 overflow-x-clip">
       <div id="about" className="max-w-6xl mx-auto">
 
         {/* Heading */}
         <h2
-          className="text-3xl md:text-4xl font-bold text-white text-center mt-20 mb-3"
+          className="text-3xl md:text-4xl font-bold text-white text-center mb-3"
           data-aos="fade-up"
           data-aos-easing="ease-in-out"
         >
           About{" "}
-          <span className="bg-gradient-to-r mt-10 from-purple-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Me
           </span>
         </h2>
@@ -54,12 +54,12 @@ export default function AboutSection() {
               <img
                 src={PROFILE_IMG}
                 alt="Profile"
-                className="relative w-72 h-72 md:w-80 md:h-80 object-cover rounded-2xl border-2 border-[#1E1E2E] transform transition duration-500 group-hover:scale-105"
+                className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 object-cover rounded-2xl border-2 border-[#1E1E2E] transform transition duration-500 group-hover:scale-105"
               />
 
               {/* Name Tooltip on Hover */}
-              <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300">
-                <p className="text-white text-2xl font-bold">Naveenkmar</p>
+              <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 backdrop-blur-xs">
+                <p className="text-white text-2xl font-bold tracking-wide">Naveen Kumar</p>
               </div>
 
             </div>
@@ -67,6 +67,7 @@ export default function AboutSection() {
 
           {/* Content */}
           <div
+            className="min-w-0"
             data-aos="fade-left"
             data-aos-delay="300"
             data-aos-easing="ease-in-out"
@@ -85,11 +86,11 @@ export default function AboutSection() {
             </p>
 
             {/* Highlights */}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {highlights.map((item, idx) => (
                 <div
                   key={item.title}
-                  className="group relative p-5 rounded-2xl bg-white/5 border border-white/10 
+                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 
                   hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(192,132,252,0.1)] hover:-translate-y-2 
                   transition-all duration-300 cursor-pointer overflow-hidden"
                   data-aos="fade-up"

@@ -43,7 +43,7 @@ export default function EducationSection() {
       <div className="absolute top-[10%] left-[-10%] w-96 h-96 bg-purple-500/20 rounded-full blur-[120px] animate-pulse pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-[pulse_4s_ease-in-out_infinite] pointer-events-none" />
 
-      <div className="relative max-w-4xl mt-[-2rem] mx-auto z-10">
+      <div className="relative max-w-4xl mt-0 lg:mt-[-2rem] mx-auto z-10">
 
         <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-4"
           data-aos="fade-up"
@@ -86,28 +86,28 @@ export default function EducationSection() {
 
                 {/* Card */}
                 <div
-                  className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${
+                  className={`ml-10 sm:ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${
                     idx % 2 === 0 ? "md:pr-8" : "md:pl-8"
                   }`}
                 >
-                  <div className="p-6 rounded-2xl bg-[#12121A]/60 backdrop-blur-md border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300 group-hover:-translate-y-2">
+                  <div className="p-4 sm:p-6 rounded-2xl bg-[#12121A]/60 backdrop-blur-md border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300 group-hover:-translate-y-2">
 
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10 group-hover:bg-purple-500/20 group-hover:text-purple-300 group-hover:border-purple-500/30 transition-colors duration-300">
                         {item.year}
                       </span>
 
-                      <span className="text-xs text-black bg-green-500 px-2 py-0.5 rounded-full">
-                        {item.subtitle}
-                      </span>
+                      {item.subtitle && (
+                        <span className="text-xs text-black font-semibold bg-green-400 px-2 py-0.5 rounded-full">
+                          {item.subtitle}
+                        </span>
+                      )}
 
                       <span className="text-xs text-slate-300">
                         {item.type === "certification"
                           ? "📜 Certificate"
                           : "🎓 Education"}
                       </span>
-
-                     
                     </div>
 
                     <h3 className="text-white font-bold text-base mb-1">

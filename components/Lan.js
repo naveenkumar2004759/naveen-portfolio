@@ -45,10 +45,10 @@ export default function Marquee() {
   ];
 
   return (
-    <div className="mt-0 lg:mt-[-130px] overflow-hidden bg-[#07102e] p-8 whitespace-nowrap">
+    <div className="mt-0 lg:mt-[-130px] overflow-hidden bg-[#07102e] py-4 sm:py-8 px-4 whitespace-nowrap">
       <div
         ref={trackRef}
-        className="flex gap-12 w-max"
+        className="flex gap-8 sm:gap-12 w-max"
       >
         {[...items, ...items].map((item, index) => (
           <div

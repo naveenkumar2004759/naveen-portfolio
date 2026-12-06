@@ -15,7 +15,11 @@ import {
 } from "lucide-react";
 
 export default function HeroSection() {
-  const titles = ["NaveenKumar", "Naveenkumar"];
+  const titles = [
+    "Naveen Kumar",
+    "MERN Stack Developer",
+    "Full Stack Web Developer",
+  ];
   const [displayText, setDisplayText] = useState("");
   const [titleIndex, setTitleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -63,24 +67,24 @@ export default function HeroSection() {
       `}</style>
       <section
         id="home"
-        className="relative min-h-screen flex items-center justify-center px-4 py-10 sm:px-6 sm:py-0 pt-16 sm:pt-20 mt-14 overflow-hidden bg-[#07102e]"
+        className="relative min-h-screen flex items-center justify-center px-4 py-8 sm:px-6 sm:py-0 pt-20 sm:pt-24 overflow-hidden bg-[#07102e]"
       >
         {/* Background Effects */}
-        <div className="absolute top-[-10%] left-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-purple-500/20 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute top-[-10%] left-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse pointer-events-none"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-purple-500/20 rounded-full blur-[120px] animate-pulse pointer-events-none"></div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto grid gap-8 lg:grid-cols-2 lg:gap-12 items-center">
           {/* LEFT CONTENT */}
-          <div className="space-y-6 sm:space-y-8 flex flex-col justify-center text-center lg:text-left animate-fade-in order-1 lg:order-1">
+          <div className="min-w-0 space-y-6 sm:space-y-8 flex flex-col justify-center text-center lg:text-left animate-fade-in order-1 lg:order-1">
             <div className="space-y-4 sm:space-y-6">
               <h1
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight animate-slide-down"
+                className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight animate-slide-down"
                 data-aos="fade-right"
                 data-aos-delay="200"
                 data-aos-easing="ease-in-out"
               >
-              I'm  <br className="hidden sm:block" />
-                <span className="inline-block border-r-4 border-cyan-400 blinking-cursor pr-2 py-1 mt-2 sm:mt-0">
+                I'm  <br className="hidden sm:block" />
+                <span className="inline-block border-r-4 border-cyan-400 blinking-cursor pr-2 py-1 mt-2 sm:mt-0 max-w-full break-words">
                   <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
                     {displayText || "\u200B"}
                   </span>
@@ -89,7 +93,7 @@ export default function HeroSection() {
 
               <h2 className="text-lg sm:text-xl md:text-2xl text-slate-300 flex justify-center lg:justify-start items-center gap-3 font-medium animate-slide-up">
                 <Code className="h-5 w-5 sm:h-6 sm:w-6 text-cyan-400" />
-                Mern Stack Developer
+                MERN Stack Developer
               </h2>
 
               <p className="text-slate-400 text-base sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed">
@@ -137,7 +141,7 @@ export default function HeroSection() {
           </div>
 
           {/* RIGHT CONTENT - CREATIVE VISUAL */}
-          <div className="relative w-full max-w-[260px] sm:max-w-md mx-auto aspect-square flex items-center justify-center mt-2 sm:mt-6 lg:mt-[-130] order-2 lg:order-2">
+          <div className="min-w-0 relative w-full max-w-[270px] sm:max-w-md mx-auto aspect-square flex items-center justify-center my-6 sm:my-8 lg:my-0 lg:mt-[-130px] order-2 lg:order-2">
             {/* Outer rotating dashed ring */}
             <div className="absolute inset-0 border-2 border-slate-700/50 border-dashed rounded-full animate-[spin_20s_linear_infinite]"></div>
             {/* Inner rotating dotted ring */}
@@ -148,8 +152,8 @@ export default function HeroSection() {
               <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-[#07102e]/80 border border-cyan-500/30 shadow-[0_0_30px_rgba(6,182,212,0.4)] backdrop-blur-xl">
                 <Code className="h-7 w-7 sm:h-8 sm:w-8 text-cyan-400 animate-pulse" />
               </div>
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black font-sanis italic tracking-wide bg-gradient-to-br from-white via-slate-200 to-slate-500 bg-clip-text text-transparent drop-shadow-md">
-                Mern Stack
+              <span className="text-2xl sm:text-3xl md:text-4xl font-black font-sans italic tracking-wide bg-gradient-to-br from-white via-slate-200 to-slate-500 bg-clip-text text-transparent drop-shadow-md">
+                MERN Stack
               </span>
             </div>
 
@@ -193,7 +197,7 @@ export default function HeroSection() {
               {/* MongoDB */}
               <div className="absolute top-[25%] left-[6.7%] -translate-x-1/2 -translate-y-1/2">
                 <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-emerald-500/50 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.3)] animate-[spin_25s_linear_infinite_reverse]">
-                  <span className="text-[8px] sm:text-[9px] md:text-[10px] font-bold text-emerald-400 text-center leading-none">Mongo<br/>DB</span>
+                  <span className="text-[8px] sm:text-[9px] md:text-[10px] font-bold text-emerald-400 text-center leading-none">Mongo<br />DB</span>
                 </div>
               </div>
             </div>

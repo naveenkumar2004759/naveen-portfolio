@@ -92,7 +92,7 @@ export default function SkillsSection() {
 
         {/* Heading */}
         <h2 
-          className="text-3xl mt-6 lg:mt-[-2rem] md:text-4xl font-bold text-white text-center mb-4"
+          className="text-3xl mt-0 md:text-4xl font-bold text-white text-center mb-4"
           data-aos="fade-up"
           data-aos-easing="ease-in-out"
         >
@@ -116,7 +116,7 @@ export default function SkillsSection() {
           {skillCategories.map((cat, idx) => (
             <div
               key={idx}
-              className="group relative p-8 rounded-3xl bg-[#12121A]/80 backdrop-blur-xl border border-white/10 
+              className="group relative p-5 sm:p-8 rounded-3xl bg-[#12121A]/80 backdrop-blur-xl border border-white/10 
               hover:border-cyan-400/50 hover:shadow-[0_0_40px_rgba(34,211,238,0.15)] hover:-translate-y-2 
               transition-all duration-500 overflow-hidden"
               data-aos="fade-up"

@@ -14,7 +14,7 @@ import CustomCursor from '@/components/CustomCursor'
 
 export default function Home() {
   return (
-    <div>
+    <div className="min-h-screen w-full overflow-x-clip">
       <Head>
         <title>Naveen's Portfolio</title>
       </Head>

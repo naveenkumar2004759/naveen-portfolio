@@ -67,7 +67,7 @@ export default function Footer() {
         
 
         <div className="grid gap-10 border-t border-white/10 pt-12 lg:grid-cols-[1.2fr_0.8fr_1fr]">
-          <div className="space-y-5">
+          <div className="min-w-0 space-y-5">
             <div>
               <p className="text-sm uppercase tracking-[0.32em] text-cyan-300/80">
                 Naveen Kumar

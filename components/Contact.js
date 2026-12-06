@@ -70,19 +70,19 @@ export default function Contact() {
 
   return (
     
-    <section id="contact" className="py-20 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900"> 
+    <section id="contact" className="py-12 sm:py-20 px-4 sm:px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 overflow-x-clip"> 
     
-      <h2 className="text-center text-5xl font-bold text-white mb-12"
+      <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 sm:mb-12"
         data-aos="fade-right"
             data-aos-delay="200"
             data-aos-easing="ease-in-out">
         Let's Start a Conversation
       </h2>
 
-      <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 sm:gap-12">
 
         {/* Form */}
-        <div className="text-white rounded-2xl p-8">
+        <div className="min-w-0 text-white rounded-2xl p-4 sm:p-8 bg-white/[0.02] border border-white/10">
           <h3 className="text-2xl text-[#00fff2] font-semibold mb-6"
             data-aos="fade-right"
             data-aos-delay="200"
@@ -103,7 +103,7 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, name: e.target.value })
               }
-              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white"
+              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all"
             />
 
             <input
@@ -114,7 +114,7 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, email: e.target.value })
               }
-              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white"
+              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all"
             />
 
             <input
@@ -125,7 +125,7 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, mobile: e.target.value })
               }
-              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white"
+              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all"
             />
 
             <textarea
@@ -136,12 +136,12 @@ export default function Contact() {
               onChange={(e) =>
                 setForm({ ...form, message: e.target.value })
               }
-              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white"
+              className="w-full bg-white/5 border border-white/10 p-3 rounded-lg text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all"
             />
 
             <button
               disabled={loading}
-              className="w-full bg-[#00fff2] hover:bg-[#00e5d9] text-black font-semibold py-3 rounded-full flex items-center justify-center gap-2 transition"
+              className="w-full bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold py-3.5 rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               {loading ? "Sending..." : "Send Message"}
@@ -152,7 +152,7 @@ export default function Contact() {
         </div>
 
         {/* Info */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <h2 className="text-center text-3xl font-bold text-[#00fff2] mb-8 mt-8"
             data-aos="fade-right"
             data-aos-delay="200"
@@ -163,7 +163,7 @@ export default function Contact() {
           {contactInfo.map((info) => (
             <div
               key={info.title}
-              className="flex gap-4 p-6 bg-[#12121A]/80 border border-[#1E1E2E] rounded-2xl"
+              className="flex gap-3 sm:gap-4 p-4 sm:p-6 bg-[#12121A]/80 border border-[#1E1E2E] rounded-2xl"
                 data-aos="fade-right"
             data-aos-delay="200"
             data-aos-easing="ease-in-out"

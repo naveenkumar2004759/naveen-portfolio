@@ -6,9 +6,10 @@ import { useEffect } from "react";
 export default function App({ Component, pageProps }) {
   useEffect(() => {
     AOS.init({
-      duration: 1000,      // animation speed
-      easing: "ease-in-out", // 🔥 your requirement
-      once: true,          // run only once
+      duration: 600,
+      offset: 30,
+      easing: "ease-out",
+      once: true,
     });
   }, []);
 

@@ -89,7 +89,7 @@ export default function PortfolioHeader() {
               Naveen Kumar
             </span>
             <span className="hidden text-[10px] uppercase tracking-[0.28em] text-cyan-300/80 sm:block sm:text-xs">
-              Mern Stack Developer
+              MERN Stack Developer
             </span>
           </span>
         </button>
