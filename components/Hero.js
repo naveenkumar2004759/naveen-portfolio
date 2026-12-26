@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -197,7 +196,7 @@ export default function HeroSection() {
               {/* MongoDB */}
               <div className="absolute top-[25%] left-[6.7%] -translate-x-1/2 -translate-y-1/2">
                 <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-[#07102e]/90 backdrop-blur-md border border-emerald-500/50 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.3)] animate-[spin_25s_linear_infinite_reverse]">
-                  <span className="text-[8px] sm:text-[9px] md:text-[10px] font-bold text-emerald-400 text-center leading-none">Mongo<br />DB</span>
+                  <span className="text-[8px] sm:text-[9px] md:text-[10px] font-bold text-emerald-400 text-center leading-none">Mongo<br/>DB</span>
                 </div>
               </div>
             </div>
