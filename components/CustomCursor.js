@@ -40,7 +40,7 @@ export default function CustomCursor() {
 
       {/* Inner Dot */}
       <div
-        className="fixed top-0 left-0 w-3 h-3 bg-cyan-400 rounded-full pointer-events-none z-[10000] hidden md:block transition-transform duration-75 shadow-[0_0_10px_rgba(34,211,238,0.8)]"
+        className="fixed top-0 left-0 w-3 h-3 bg-[#508D4E] rounded-full pointer-events-none z-[10000] hidden md:block transition-transform duration-75 shadow-[0_0_10px_rgba(80,141,78,0.45)]"
         style={{
           transform: `translate3d(calc(${position.x}px - 50%), calc(${position.y}px - 50%), 0) scale(${isHovering ? 0 : 1})`,
         }}
@@ -48,11 +48,11 @@ export default function CustomCursor() {
 
       {/* Outer Trailing Ring */}
       <div
-        className="fixed top-0 left-0 w-10 h-10 border-2 border-purple-500 rounded-full pointer-events-none z-[9999] hidden md:block transition-all duration-300 ease-out shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+        className="fixed top-0 left-0 w-10 h-10 border-2 border-[#508D4E]/50 rounded-full pointer-events-none z-[9999] hidden md:block transition-all duration-300 ease-out shadow-[0_0_15px_rgba(80,141,78,0.2)]"
         style={{
           transform: `translate3d(calc(${position.x}px - 50%), calc(${position.y}px - 50%), 0) scale(${isHovering ? 1.5 : 1})`,
-          backgroundColor: isHovering ? "rgba(34, 211, 238, 0.1)" : "transparent",
-          borderColor: isHovering ? "#22d3ee" : "rgba(168, 85, 247, 0.4)",
+          backgroundColor: isHovering ? "rgba(80, 141, 78, 0.1)" : "transparent",
+          borderColor: isHovering ? "#508D4E" : "rgba(80, 141, 78, 0.35)",
         }}
       />
     </>
