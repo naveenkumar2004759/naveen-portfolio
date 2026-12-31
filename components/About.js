@@ -1,127 +1,163 @@
-const PROFILE_IMG =
-  "/10005685961.jpg.jpeg"; // Profile image path
+import {
+  GraduationCap,
+  Code2,
+  Zap,
+  Users,
+  MapPin,
+} from "lucide-react";
+
+const PROFILE_IMG = "/Profile pic.jpeg";
+
 const highlights = [
-  { icon: "🎓", title: "MCA", desc: "Computer Science Student" },
-  { icon: "💻", title: "MERN Stack", desc: "Full Stack Development" },
-  { icon: "🚀", title: "Quick Learner", desc: "Adaptable & Curious" },
-  { icon: "🤝", title: "Team Player", desc: "Collaborative Mindset" },
+  {
+    icon: GraduationCap,
+    title: "MCA Student",
+    desc: "Computer Applications · 2025–Present",
+  },
+  {
+    icon: Code2,
+    title: "MERN Stack",
+    desc: "End-to-End Full Stack Dev",
+  },
+  {
+    icon: Zap,
+    title: "Quick Learner",
+    desc: "Adaptable & Detail-Focused",
+  },
+  {
+    icon: Users,
+    title: "Team Player",
+    desc: "Clear & Collaborative Mindset",
+  },
 ];
 
 export default function AboutSection() {
   return (
-  <>
-   
-    <section className="py-16 px-4 sm:px-6 bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 overflow-x-clip">
-      <div id="about" className="max-w-6xl mx-auto">
+    <section className="pt-14 sm:pt-20 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-x-clip">
+      <div className="max-w-6xl mx-auto">
+        {/* Eyebrow */}
+        <div className="flex justify-center mb-3" data-aos="fade-up">
+          <span className="inline-flex items-center rounded-full border border-[#508D4E]/30 bg-[#508D4E]/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#356134]">
+            Who I Am
+          </span>
+        </div>
 
         {/* Heading */}
         <h2
-          className="text-3xl md:text-4xl font-bold text-white text-center mb-3"
+          className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#181410] text-center mb-3"
           data-aos="fade-up"
           data-aos-easing="ease-in-out"
         >
-          About{" "}
-          <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
-            Me
-          </span>
+          About <span className="text-[#508D4E]">Me</span>
         </h2>
 
         <p
-          className="text-slate-500 text-center mb-8 max-w-md mx-auto"
-          style={{ fontFamily: "'Poppins', sans-serif" }}
+          className="text-[#554A3F] text-center mb-12 sm:mb-14 max-w-md mx-auto text-sm sm:text-base"
           data-aos="fade-up"
           data-aos-delay="100"
           data-aos-easing="ease-in-out"
         >
-          Get to know me a little better
+          Get to know my background, mindset, and approach to building
         </p>
 
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          
-          {/* Image */}
-          <div 
+        <div className="grid lg:grid-cols-[0.88fr_1.12fr] gap-10 lg:gap-14 items-center">
+          {/* LEFT — Sculpted Warm Portrait Frame */}
+          <div
             className="flex justify-center"
-            data-aos="fade-right"
-            data-aos-delay="200"
-            data-aos-easing="ease-in-out"
+            data-aos="fade-up"
+            data-aos-delay="150"
           >
-            <div className="relative group">
-
-              {/* Glow */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-70 transition duration-500" />
-
-              {/* Image */}
-              <img
-                src={PROFILE_IMG}
-                alt="Profile"
-                className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 object-cover rounded-2xl border-2 border-[#1E1E2E] transform transition duration-500 group-hover:scale-105"
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] group">
+              {/* Layered Backing Sheet */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute -inset-2.5 rounded-[2.25rem] border border-[#E2C8A8] bg-[#F4DFC4]/80 -rotate-3 transition-transform duration-500 group-hover:-rotate-1"
               />
 
-              {/* Name Tooltip on Hover */}
-              <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 backdrop-blur-xs">
-                <p className="text-white text-2xl font-bold tracking-wide">Naveen Kumar</p>
+              {/* Main Portrait Card */}
+              <div className="relative rounded-[2rem] border border-[#E2C8A8] bg-[#FFFBF5] p-2.5 shadow-[0_24px_55px_-20px_rgba(92,56,22,0.22)]">
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[1.5rem] bg-[#EAD7BF]">
+                  <img
+                    src={PROFILE_IMG}
+                    alt="NaveenKumar R"
+                    className="w-full h-full object-cover object-[center_18%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  {/* Subtle Dark Gradient + Identity Strip */}
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#181410]/80 via-[#181410]/30 to-transparent pointer-events-none" />
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-white/20 bg-[#181410]/50 backdrop-blur-md px-3.5 py-2.5 text-white">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold leading-tight truncate">
+                        NaveenKumar R
+                      </p>
+                      <p className="text-[11px] text-white/80 leading-tight truncate mt-0.5">
+                        MERN &amp; Frontend Developer
+                      </p>
+                    </div>
+                    <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold">
+                      <MapPin className="w-3 h-3 text-emerald-300" />
+                      Tirupur
+                    </span>
+                  </div>
+                </div>
               </div>
-
             </div>
           </div>
 
-          {/* Content */}
+          {/* RIGHT — Editorial Story & Bento Highlights */}
           <div
-            className="min-w-0"
-            data-aos="fade-left"
-            data-aos-delay="300"
-            data-aos-easing="ease-in-out"
-              style={{ fontFamily: "'Poppins', sans-serif" }}
+            className="min-w-0 space-y-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
           >
-            <p className="text-slate-300 leading-relaxed mb-5">
-              I'm a Computer Science Student passionate about{" "}
-              <span className="text-purple-400 font-semibold">
-                Full Stack Development
-              </span>{" "}
-              using the MERN stack.
-            </p>
+            <div className="space-y-4">
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#181410] leading-snug">
+                Turning clear ideas into{" "}
+                <span className="text-[#508D4E]">fast, reliable</span> web
+                experiences.
+              </h3>
 
-            <p className="text-slate-400 mb-6">
-              I build modern, responsive web applications and enjoy solving real-world problems with clean code.
-            </p>
+              <p className="text-[#4A3F35] text-base sm:text-[1.05rem] leading-relaxed">
+                I&apos;m a Computer Science student passionate about{" "}
+                <span className="text-[#508D4E] font-semibold">
+                  Full Stack Development
+                </span>{" "}
+                using the MERN stack. From responsive React interfaces to
+                structured Node.js &amp; MongoDB backends, I care about both
+                usability and clean code.
+              </p>
 
-            {/* Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              {highlights.map((item, idx) => (
+              <p className="text-[#554A3F] text-sm sm:text-base leading-relaxed">
+                I enjoy learning modern tooling, polishing subtle UI details,
+                and solving real-world problems through practical projects.
+              </p>
+            </div>
+
+            {/* 2×2 Crisp Bento Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {highlights.map(({ icon: Icon, title, desc }) => (
                 <div
-                  key={item.title}
-                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 
-                  hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(192,132,252,0.1)] hover:-translate-y-2 
-                  transition-all duration-300 cursor-pointer overflow-hidden"
-                  data-aos="fade-up"
-                  data-aos-delay={400 + (idx * 100)}
-                  data-aos-easing="ease-in-out"
+                  key={title}
+                  className="group flex items-start gap-3.5 p-4 rounded-2xl bg-[#FFFBF5] border border-[#E6D0B5] shadow-[0_8px_20px_-14px_rgba(92,56,22,0.16)] hover:border-[#508D4E]/60 hover:shadow-[0_14px_28px_-14px_rgba(80,141,78,0.22)] hover:-translate-y-1 transition-all duration-300"
                 >
-                  {/* Shimmer effect */}
-                  <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent 
-                  -translate-x-full skew-x-[-20deg] group-hover:translate-x-[250%] 
-                  transition-transform duration-700 ease-in-out pointer-events-none" />
-                  
-                  {/* Content */}
-                  <div className="relative flex flex-col items-center text-center">
-                    <span className="text-4xl mb-4 block group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-300">
-                      {item.icon}
-                    </span>
-
-                    <h4 className="text-white font-bold text-base mb-1">
-                      {item.title}
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#508D4E]/25 bg-[#508D4E]/10 text-[#508D4E] transition-all duration-300 group-hover:bg-[#508D4E] group-hover:text-white group-hover:scale-105">
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <h4 className="text-[#181410] font-bold text-sm sm:text-[15px] leading-tight">
+                      {title}
                     </h4>
-
-                    <p className="text-slate-400 text-xs">{item.desc}</p>
+                    <p className="text-[#6D5F50] text-xs leading-snug mt-1">
+                      {desc}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
 
+           
           </div>
         </div>
       </div>
     </section>
- 
-</>);
+  );
 }
