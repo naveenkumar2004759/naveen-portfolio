@@ -333,11 +333,8 @@ export default function SkillsSection() {
           data-aos="fade-up"
         >
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#508D4E] mb-2">
-              Technical Index · {String(SKILLS.length).padStart(2, "0")} Tools
-            </p>
             <h2 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.04] text-[#181410]">
-              Craft &amp; <span className="italic text-[#508D4E]">Stack</span>
+              Skills
             </h2>
           </div>
 
@@ -409,7 +406,7 @@ export default function SkillsSection() {
                   onFocus={() => setSelectedSkillId(skill.id)}
                   onClick={() => setSelectedSkillId(skill.id)}
                   aria-pressed={isSelected}
-                  className={`group relative flex w-full items-center justify-between gap-4 border-b border-[#181410]/12 px-2 sm:px-4 py-3.5 sm:py-4 text-left transition-all duration-250 cursor-pointer ${
+                  className={`group relative flex w-full items-center justify-between gap-4 border-b border-[#181410]/12 px-2 sm:px-4 py-3.5 sm:py-4 text-left transition-colors duration-150 cursor-pointer ${
                     isSelected
                       ? "bg-[#181410] text-[#FFFBF5] rounded-xl border-b-transparent shadow-[0_14px_30px_-14px_rgba(24,20,16,0.45)] my-1"
                       : "hover:bg-[#FFFBF5]/75 text-[#181410]"

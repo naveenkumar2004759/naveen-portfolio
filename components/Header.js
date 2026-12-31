@@ -142,21 +142,51 @@ export default function PortfolioHeader() {
             isScrolled ? "py-2.5" : "py-4"
           }`}
         >
-          {/* Left: Engraved Circular Seal & Clean Serif Wordmark */}
+          {/* Left: Custom Geometric NK Hex Monogram & Serif Wordmark */}
           <button
             type="button"
             onClick={() => scrollToSection("home")}
             aria-label="Go to home section"
-            className={`group flex min-w-0 items-center gap-3 rounded-full text-left cursor-pointer ${focusRingClass}`}
+            className={`group flex min-w-0 items-center gap-3 rounded-lg text-left cursor-pointer ${focusRingClass}`}
           >
             <span
-              className={`relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border text-[13px] font-bold tracking-[0.06em] transition-all duration-300 ${
-                isScrolled
-                  ? "border-[#86C884]/60 bg-[#508D4E] text-white ring-1 ring-inset ring-white/25 group-hover:bg-[#FFFBF5] group-hover:text-[#181410] group-hover:border-[#FFFBF5]"
-                  : "border-[#181410]/85 bg-[#181410] text-[#FFFBF5] ring-1 ring-inset ring-[#FFF0DE]/25 group-hover:bg-[#508D4E] group-hover:border-[#508D4E]"
-              }`}
+              className="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3"
+              aria-hidden="true"
             >
-              NK
+              <svg viewBox="0 0 40 40" className="h-full w-full drop-shadow-[0_6px_14px_rgba(24,20,16,0.18)]" fill="none">
+                <path
+                  d="M20 2.5L35 11v18L20 37.5 5 29V11L20 2.5Z"
+                  fill={isScrolled ? "#508D4E" : "#181410"}
+                  stroke={isScrolled ? "#86C884" : "#508D4E"}
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                  className="transition-colors duration-300"
+                />
+                {/* Interlocking N */}
+                <path
+                  d="M11.5 26.5V13.5L20 26.5V13.5"
+                  stroke="#FFFBF5"
+                  strokeWidth="2.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Interlocking K Arms */}
+                <path
+                  d="M20 20.8L28 13.5M22.4 18.6L28.5 26.5"
+                  stroke={isScrolled ? "#181410" : "#86C884"}
+                  strokeWidth="2.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="transition-colors duration-300"
+                />
+                {/* Accent Spark Dot */}
+                <circle
+                  cx="30.5"
+                  cy="10"
+                  r="1.9"
+                  fill={isScrolled ? "#FFFBF5" : "#86C884"}
+                />
+              </svg>
             </span>
 
             <span className="min-w-0 leading-none">

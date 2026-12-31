@@ -14,7 +14,6 @@ import {
   Instagram,
   Loader2,
 } from "lucide-react";
-import emailjs from "emailjs-com";
 
 const EMAIL = "naveenkumar24712@gmail.com";
 
@@ -97,21 +96,36 @@ export default function Contact() {
     setStatus(null);
 
     try {
-      await emailjs.send(
-        "service_fx1xet5",
-        "template_mxr9e9n",
-        {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           name: form.name,
           email: form.email,
           mobile: form.mobile,
-          message: `[${topic}] ${form.message}`,
-        },
-        "2Y9ljGLsJm1EwTPpC"
-      );
+          topic,
+          message: form.message,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setStatus({
+          type: "error",
+          text:
+            data.error ||
+            "Failed to send message. Please try emailing me directly.",
+        });
+        setLoading(false);
+        return;
+      }
 
       setStatus({
         type: "success",
-        text: "Message sent successfully! I'll get back to you soon.",
+        text:
+          data.message ||
+          "Message sent successfully! I'll get back to you soon.",
       });
       setForm({ name: "", email: "", mobile: "", message: "" });
     } catch {
@@ -295,7 +309,7 @@ export default function Contact() {
                     placeholder="Tell me about your project or opportunity..."
                     required
                     maxLength={500}
-                    rows="4"
+                    rows={4}
                     value={form.message}
                     onChange={(e) =>
                       setForm({ ...form, message: e.target.value })
@@ -341,35 +355,38 @@ export default function Contact() {
           >
             {contactInfo.map((info) => {
               const Icon = info.icon;
-              const CardTag = info.href ? "a" : "div";
 
-              return (
-                <CardTag
-                  key={info.id}
-                  href={info.href || undefined}
-                  className="group flex items-center gap-4 p-5 bg-[#FFFBF5] border border-[#E6D0B5] shadow-[0_10px_24px_-14px_rgba(92,56,22,0.14)] hover:border-[#508D4E]/60 hover:shadow-[0_16px_32px_-14px_rgba(80,141,78,0.2)] hover:-translate-y-0.5 transition-all rounded-2xl"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#508D4E]/25 bg-[#508D4E]/10 text-[#508D4E] transition-colors group-hover:bg-[#508D4E] group-hover:text-white">
-                    <Icon className="w-5 h-5" />
-                  </span>
+              if (info.copyable) {
+                return (
+                  <div
+                    key={info.id}
+                    className="group flex items-center gap-4 p-5 bg-[#FFFBF5] border border-[#E6D0B5] shadow-[0_10px_24px_-14px_rgba(92,56,22,0.14)] hover:border-[#508D4E]/60 hover:shadow-[0_16px_32px_-14px_rgba(80,141,78,0.2)] hover:-translate-y-0.5 transition-all rounded-2xl"
+                  >
+                    <a
+                      href={info.href}
+                      className="flex items-center gap-4 min-w-0 flex-1"
+                    >
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#508D4E]/25 bg-[#508D4E]/10 text-[#508D4E] transition-colors group-hover:bg-[#508D4E] group-hover:text-white">
+                        <Icon className="w-5 h-5" />
+                      </span>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6D5F50]">
-                        {info.title}
-                      </h4>
-                      {info.copyable && copied && (
-                        <span className="text-[10px] font-bold text-[#356134] bg-[#508D4E]/12 rounded-full px-2 py-0.5">
-                          Copied!
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm sm:text-[15px] font-semibold text-[#181410] break-all mt-0.5">
-                      {info.detail}
-                    </p>
-                  </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6D5F50]">
+                            {info.title}
+                          </h4>
+                          {copied && (
+                            <span className="text-[10px] font-bold text-[#356134] bg-[#508D4E]/12 rounded-full px-2 py-0.5">
+                              Copied!
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm sm:text-[15px] font-semibold text-[#181410] break-all mt-0.5">
+                          {info.detail}
+                        </p>
+                      </div>
+                    </a>
 
-                  {info.copyable ? (
                     <button
                       type="button"
                       onClick={handleCopyEmail}
@@ -383,7 +400,32 @@ export default function Contact() {
                         <Copy className="w-4 h-4" />
                       )}
                     </button>
-                  ) : info.href ? (
+                  </div>
+                );
+              }
+
+              const CardTag = info.href ? "a" : "div";
+
+              return (
+                <CardTag
+                  key={info.id}
+                  href={info.href || undefined}
+                  className="group flex items-center gap-4 p-5 bg-[#FFFBF5] border border-[#E6D0B5] shadow-[0_10px_24px_-14px_rgba(92,56,22,0.14)] hover:border-[#508D4E]/60 hover:shadow-[0_16px_32px_-14px_rgba(80,141,78,0.2)] hover:-translate-y-0.5 transition-all rounded-2xl"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#508D4E]/25 bg-[#508D4E]/10 text-[#508D4E] transition-colors group-hover:bg-[#508D4E] group-hover:text-white">
+                    <Icon className="w-5 h-5" />
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#6D5F50]">
+                      {info.title}
+                    </h4>
+                    <p className="text-sm sm:text-[15px] font-semibold text-[#181410] break-all mt-0.5">
+                      {info.detail}
+                    </p>
+                  </div>
+
+                  {info.href ? (
                     <ArrowUpRight className="w-4 h-4 shrink-0 text-[#9A8A78] group-hover:text-[#508D4E] transition-colors" />
                   ) : null}
                 </CardTag>

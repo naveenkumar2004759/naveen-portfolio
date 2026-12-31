@@ -12,28 +12,40 @@ const ROLES = ["MERN Stack Developer", "Frontend Developer"];
 
 const SHOWCASE_PROJECTS = [
   {
+    targetId: "project-novamart",
     title: "NovaMart",
     subtitle: "E-Commerce",
     image: "/ecommerce.png",
     fanClass: "md:translate-y-5 md:-rotate-6 md:z-10",
   },
   {
+    targetId: "project-cakelicious",
     title: "CakeLicious",
     subtitle: "Cake Shop",
     image: "/cake.png",
     fanClass: "md:translate-y-0 md:-rotate-2 md:z-20",
   },
   {
+    targetId: "project-hotel",
     title: "Hotel Ops",
     subtitle: "Management",
     image: "/Hotel.png",
     fanClass: "md:translate-y-0 md:rotate-2 md:z-20",
   },
+];
+
+const REALTIME_PAIR = [
   {
-    title: "TaskFlow",
-    subtitle: "Kanban Tool",
-    image: "/todo.png",
-    fanClass: "md:translate-y-5 md:rotate-6 md:z-10",
+    targetId: "project-united-enterprise",
+    title: "United Soft Tech — Enterprise",
+    image: "/united-enterprise.jpg",
+    dark: true,
+  },
+  {
+    targetId: "project-united-exams",
+    title: "United Softtech — Smart Exams",
+    image: "/united-exams.jpg",
+    dark: false,
   },
 ];
 
@@ -295,14 +307,14 @@ export default function HeroSection({ onNavigate }) {
 
   const isRoleComplete = !isDeleting && displayText === ROLES[roleIndex];
 
-  const scrollToSection = (sectionId) => {
-    if (onNavigate) {
+  const scrollToSection = (sectionId, offset = 0) => {
+    if (onNavigate && offset === 0) {
       onNavigate(sectionId);
       return;
     }
     const element = document.getElementById(sectionId);
     if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY;
+      const top = element.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
     }
   };
@@ -467,7 +479,7 @@ export default function HeroSection({ onNavigate }) {
               <button
                 key={project.title}
                 type="button"
-                onClick={() => scrollToSection("projects")}
+                onClick={() => scrollToSection(project.targetId, 96)}
                 aria-label={`View ${project.title} — ${project.subtitle}`}
                 className={`group/card relative w-full md:w-[225px] lg:w-[250px] shrink-0 text-left rounded-2xl border border-[#E2C8A8] bg-[#FFFBF5] p-1.5 shadow-[0_18px_40px_-16px_rgba(92,56,22,0.22)] transition-all duration-500 ease-out cursor-pointer md:group-hover/deck:opacity-75 md:hover:!opacity-100 hover:rotate-0 hover:-translate-y-3 hover:scale-105 hover:z-40 hover:border-[#508D4E]/70 hover:shadow-[0_26px_55px_-14px_rgba(24,20,16,0.28)] ${project.fanClass}`}
               >
@@ -500,6 +512,94 @@ export default function HeroSection({ onNavigate }) {
                 </div>
               </button>
             ))}
+
+            {/* Card 04: Real-Time Slot (1 visible, hover reveals BOTH Real-Time projects) */}
+            <div className="group/realtime relative w-full md:w-[225px] lg:w-[250px] shrink-0 md:translate-y-5 md:rotate-6 md:z-10 hover:rotate-0 hover:-translate-y-3 hover:scale-105 hover:z-40 transition-all duration-500 ease-out md:group-hover/deck:opacity-75 md:hover:!opacity-100">
+              {/* Subtle peeking back card hint at rest */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden md:block absolute inset-0 rounded-2xl border border-[#508D4E]/45 bg-[#FFFBF5] translate-x-2 -translate-y-2 rotate-3 shadow-sm transition-all duration-300 group-hover/realtime:opacity-0 group-hover/realtime:scale-95"
+              />
+
+              {/* 2nd Real-Time Card: Slides up & reveals on hover / focus-within */}
+              <button
+                type="button"
+                onClick={() => scrollToSection(REALTIME_PAIR[1].targetId, 96)}
+                aria-label={`View ${REALTIME_PAIR[1].title}`}
+                className="group/card2 absolute bottom-[calc(100%+12px)] right-0 md:-right-4 w-full md:w-[224px] rounded-2xl border border-[#508D4E]/80 bg-[#FFFBF5] p-1.5 text-left shadow-[0_24px_55px_-12px_rgba(80,141,78,0.38)] opacity-0 translate-y-4 scale-95 pointer-events-none transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] z-50 before:content-[''] before:absolute before:inset-x-0 before:top-full before:h-4 group-hover/realtime:opacity-100 group-hover/realtime:translate-y-0 group-hover/realtime:scale-100 group-hover/realtime:pointer-events-auto group-focus-within/realtime:opacity-100 group-focus-within/realtime:translate-y-0 group-focus-within/realtime:scale-100 group-focus-within/realtime:pointer-events-auto cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-[#3A6B38] via-[#86C884] to-[#508D4E]"
+                />
+                <div className="flex items-center justify-between px-2 pt-1.5 pb-1">
+                  <div className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-[#356134]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#508D4E]" />
+                    Live · 02/02
+                  </span>
+                </div>
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#EAD7BF]/40">
+                  <img
+                    src={REALTIME_PAIR[1].image}
+                    alt={REALTIME_PAIR[1].title}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/card2:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181410]/85 via-[#181410]/15 to-transparent" />
+                  <span className="pointer-events-none absolute inset-x-2.5 bottom-2 block text-xs font-bold leading-tight text-white truncate">
+                    {REALTIME_PAIR[1].title}
+                  </span>
+                </div>
+              </button>
+
+              {/* 1st Real-Time Card (Visible in the 4th fanned deck slot) */}
+              <button
+                type="button"
+                onClick={() => scrollToSection(REALTIME_PAIR[0].targetId, 96)}
+                aria-label={`View ${REALTIME_PAIR[0].title}`}
+                className="group/card relative w-full text-left rounded-2xl border border-[#86C884]/75 bg-[#181410] p-1.5 shadow-[0_20px_45px_-14px_rgba(80,141,78,0.35)] transition-colors duration-300 hover:border-[#86C884] cursor-pointer overflow-hidden"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#3A6B38] via-[#86C884] to-[#508D4E]"
+                />
+                {/* Mini Browser Dots + Live Badge */}
+                <div className="flex items-center justify-between px-2 pt-1.5 pb-1">
+                  <div className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-[#86C884]">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#86C884]" />
+                    </span>
+                    Live · 2
+                  </span>
+                </div>
+
+                {/* Screenshot */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#0F172A]">
+                  <img
+                    src={REALTIME_PAIR[0].image}
+                    alt={REALTIME_PAIR[0].title}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/card:scale-105"
+                  />
+                  {/* Hover-Only Name Reveal */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181410]/85 via-[#181410]/20 to-transparent opacity-0 transition-opacity duration-300 group-hover/realtime:opacity-100 group-focus-within/realtime:opacity-100" />
+                  <div className="pointer-events-none absolute inset-x-2.5 bottom-2 opacity-0 translate-y-2 transition-all duration-300 ease-out group-hover/realtime:opacity-100 group-hover/realtime:translate-y-0 group-focus-within/realtime:opacity-100 group-focus-within/realtime:translate-y-0">
+                    <span className="block text-xs font-bold leading-tight text-white truncate">
+                      {REALTIME_PAIR[0].title}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            </div>
           </div>
         </div>
       </div>

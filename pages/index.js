@@ -17,6 +17,7 @@ export default function Home() {
     <div className="min-h-screen w-full overflow-x-clip bg-[#FFF0DE]">
       <Head>
         <title>Naveen&apos;s Portfolio</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </Head>
       <CustomCursor />
       <Header />
@@ -42,7 +43,7 @@ export default function Home() {
           <Skill />
         </StickySection>
 
-        {/* 4. Projects (non-sticky wrapper so inner project cards stack 01 -> 04) */}
+        {/* 4. Projects (non-sticky wrapper so inner project cards stack 01 -> 07) */}
         <div id="projects" aria-hidden="true" className="h-0 w-full" />
         <div className="relative z-40 w-full overflow-x-clip rounded-t-[2rem] sm:rounded-t-[2.75rem] border-t border-[#E6D0B5] bg-[#FFF0DE] shadow-[0_-20px_60px_rgba(120,72,24,0.08)]">
           <div aria-hidden="true" className="pointer-events-none flex justify-center pt-3.5">

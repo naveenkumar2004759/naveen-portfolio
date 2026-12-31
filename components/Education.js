@@ -1,10 +1,11 @@
-import { useState } from "react";
 import {
   GraduationCap,
   Award,
+  Briefcase,
   Calendar,
   Sparkles,
   MapPin,
+  ArrowUpRight,
 } from "lucide-react";
 
 const timeline = [
@@ -51,34 +52,41 @@ const timeline = [
     location: "Tirupur, TN",
     title: "Full Stack Developer (MERN Stack) Certification",
     institution: "Hazhtech CDC",
+    website: "https://www.hazhtech.com/",
     description:
       "Hands-on training in MongoDB, Express.js, React, and Node.js covering REST APIs, CRUD, aggregation, and data modeling.",
     metric: "Certified",
     tags: ["MongoDB", "Express.js", "React", "Node.js", "REST APIs"],
     type: "certification",
   },
-];
-
-const STATS = [
-  { label: "Current Degree", value: "MCA", sub: "2025 — Present", dark: true },
-  { label: "B.Com IT Score", value: "7.55", sub: "CGPA out of 10" },
-  { label: "Certification", value: "MERN", sub: "Full-Stack Certified" },
-];
-
-const FILTERS = [
-  { id: "all", label: "All Milestones" },
-  { id: "education", label: "Education" },
-  { id: "certification", label: "Certifications" },
+  {
+    year: "Aug 2026",
+    shortYear: "Aug 2026",
+    title: "Full Stack MERN Development Intern",
+    institution: "HazhtechSolutions",
+    website: "https://www.hazhtech.com/",
+    description:
+      "Completed comprehensive training in building full-stack web applications with MongoDB database integration, web design, and deployment.",
+    metric: "Internship",
+    tags: ["MongoDB", "Full-Stack Web", "Web Design", "Deployment"],
+    type: "internship",
+  },
+  {
+    year: "Oct 2026 — Present",
+    shortYear: "Oct 2026–Now",
+    title: "Full Stack MERN Development Intern",
+    subtitle: "Ongoing",
+    institution: "United Softtech Solutions",
+    website: "https://www.unitedsofttech.co.in/",
+    description:
+      "Working on live projects, collaborating with the development team to build React.js user interfaces, integrating RESTful APIs with Node.js, and optimizing components across devices and browsers.",
+    tags: ["React.js", "Node.js", "REST APIs", "Live Projects"],
+    type: "internship",
+    isActive: true,
+  },
 ];
 
 export default function EducationSection() {
-  const [filter, setFilter] = useState("all");
-
-  const visibleItems =
-    filter === "all"
-      ? timeline
-      : timeline.filter((item) => item.type === filter);
-
   return (
     <section className="relative pt-14 sm:pt-20 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-x-clip">
       <div className="relative max-w-5xl mx-auto z-10">
@@ -94,85 +102,16 @@ export default function EducationSection() {
           data-aos="fade-up"
           data-aos-delay="60"
         >
-          Education &amp; <span className="text-[#508D4E]">Certifications</span>
+          Education &amp; <span className="text-[#508D4E]">Experience</span>
         </h2>
 
         <p
-          className="text-[#554A3F] text-center mb-8 sm:mb-10 max-w-md mx-auto text-sm sm:text-base"
+          className="text-[#554A3F] text-center mb-12 sm:mb-14 max-w-md mx-auto text-sm sm:text-base"
           data-aos="fade-up"
           data-aos-delay="100"
         >
-          My academic journey and practical full-stack training
+          My academic journey, internships, and full-stack certification
         </p>
-
-        {/* Compact Summary Stats Strip */}
-        <div
-          className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 max-w-3xl mx-auto mb-8"
-          data-aos="fade-up"
-          data-aos-delay="120"
-        >
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className={`rounded-2xl border p-4 text-center transition-all duration-300 hover:-translate-y-0.5 ${
-                stat.dark
-                  ? "bg-[#181410] border-[#181410] text-[#FFFBF5] shadow-[0_14px_30px_-14px_rgba(24,20,16,0.45)]"
-                  : "bg-[#FFFBF5] border-[#E6D0B5] text-[#181410] shadow-[0_10px_24px_-14px_rgba(92,56,22,0.14)]"
-              }`}
-            >
-              <p
-                className={`text-[10px] font-bold uppercase tracking-[0.2em] mb-1 ${
-                  stat.dark ? "text-[#86C884]" : "text-[#508D4E]"
-                }`}
-              >
-                {stat.label}
-              </p>
-              <p className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">
-                {stat.value}
-              </p>
-              <p
-                className={`text-xs mt-1.5 font-medium ${
-                  stat.dark ? "text-[#C8B9A6]" : "text-[#6D5F50]"
-                }`}
-              >
-                {stat.sub}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Filter Track */}
-        <div
-          className="flex justify-center mb-12 sm:mb-14"
-          data-aos="fade-up"
-          data-aos-delay="140"
-        >
-          <div
-            role="tablist"
-            aria-label="Filter education and certifications"
-            className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#E2C8A8] bg-[#FFFBF5] p-1 shadow-[0_6px_18px_-8px_rgba(92,56,22,0.12)]"
-          >
-            {FILTERS.map((tab) => {
-              const active = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
-                  className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                    active
-                      ? "bg-[#508D4E] text-white shadow-[0_6px_16px_rgba(80,141,78,0.28)]"
-                      : "text-[#554A3F] hover:bg-[#FFF0DE] hover:text-[#181410]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
 
         {/* Timeline */}
         <div className="relative">
@@ -183,14 +122,24 @@ export default function EducationSection() {
           />
 
           <div className="space-y-8 sm:space-y-10">
-            {visibleItems.map((item, idx) => {
+            {timeline.map((item, idx) => {
               const isCert = item.type === "certification";
-              const Icon = isCert ? Award : GraduationCap;
+              const isIntern = item.type === "internship";
+              const Icon = isIntern
+                ? Briefcase
+                : isCert
+                ? Award
+                : GraduationCap;
+              const typeLabel = isIntern
+                ? "Internship"
+                : isCert
+                ? "Certification"
+                : "Academic";
               const isEven = idx % 2 === 0;
 
               return (
                 <div
-                  key={item.title}
+                  key={`${item.type}-${item.institution}`}
                   className={`relative group grid md:grid-cols-2 items-center gap-0 md:gap-12`}
                   data-aos="fade-up"
                   data-aos-delay={140 + idx * 70}
@@ -202,7 +151,9 @@ export default function EducationSection() {
                     )}
                     <span
                       className={`relative h-4 w-4 rounded-full border-[3px] border-[#FFF0DE] shadow-[0_0_0_2px_rgba(80,141,78,0.35)] transition-transform duration-300 group-hover:scale-125 ${
-                        item.isActive || isCert ? "bg-[#508D4E]" : "bg-[#181410]"
+                        item.isActive || isCert || isIntern
+                          ? "bg-[#508D4E]"
+                          : "bg-[#181410]"
                       }`}
                     />
                   </div>
@@ -216,15 +167,17 @@ export default function EducationSection() {
                     }`}
                   >
                     <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#508D4E] mb-1">
-                      0{idx + 1} · {isCert ? "Certification" : "Academic"}
+                      0{idx + 1} · {typeLabel}
                     </span>
                     <p className="text-3xl lg:text-4xl font-extrabold tracking-tight text-[#181410]/85 leading-none">
                       {item.shortYear}
                     </p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#6D5F50]">
-                      <MapPin className="w-3.5 h-3.5 text-[#508D4E]" />
-                      {item.location}
-                    </span>
+                    {item.location && (
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#6D5F50]">
+                        <MapPin className="w-3.5 h-3.5 text-[#508D4E]" />
+                        {item.location}
+                      </span>
+                    )}
                   </div>
 
                   {/* Card Slot */}
@@ -295,7 +248,11 @@ export default function EducationSection() {
                             }`}
                           >
                             <Icon className="w-3.5 h-3.5 text-[#508D4E]" />
-                            {isCert ? "Certificate" : "Education"}
+                            {isIntern
+                              ? "Internship"
+                              : isCert
+                              ? "Certificate"
+                              : "Education"}
                           </span>
                         </div>
 
@@ -307,22 +264,40 @@ export default function EducationSection() {
                           {item.title}
                         </h3>
 
-                        <p
-                          className={`text-sm font-semibold mb-1 ${
-                            item.isActive ? "text-[#86C884]" : "text-[#508D4E]"
-                          }`}
-                        >
-                          {item.institution}
-                        </p>
+                        {item.website ? (
+                          <a
+                            href={item.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`group/link inline-flex items-center gap-1 text-sm font-semibold mb-1 hover:underline underline-offset-2 transition-colors ${
+                              item.isActive
+                                ? "text-[#86C884] hover:text-[#C7F2C5]"
+                                : "text-[#508D4E] hover:text-[#356134]"
+                            }`}
+                          >
+                            <span>{item.institution}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                          </a>
+                        ) : (
+                          <p
+                            className={`text-sm font-semibold mb-1 ${
+                              item.isActive ? "text-[#86C884]" : "text-[#508D4E]"
+                            }`}
+                          >
+                            {item.institution}
+                          </p>
+                        )}
 
-                        <p
-                          className={`md:hidden inline-flex items-center gap-1 text-xs font-medium mb-2.5 ${
-                            item.isActive ? "text-[#C8B9A6]" : "text-[#6D5F50]"
-                          }`}
-                        >
-                          <MapPin className="w-3 h-3 text-[#508D4E]" />
-                          {item.location}
-                        </p>
+                        {item.location && (
+                          <p
+                            className={`md:hidden inline-flex items-center gap-1 text-xs font-medium mb-2.5 ${
+                              item.isActive ? "text-[#C8B9A6]" : "text-[#6D5F50]"
+                            }`}
+                          >
+                            <MapPin className="w-3 h-3 text-[#508D4E]" />
+                            {item.location}
+                          </p>
+                        )}
 
                         <p
                           className={`text-sm leading-relaxed mt-1.5 mb-4 ${
